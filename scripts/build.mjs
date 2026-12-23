@@ -35,8 +35,8 @@ async function buildSite() {
     const stem = path.parse(name).name;
 
     for (const size of [
-      { suffix: "small", width: 960, quality: 74 },
-      { suffix: "large", width: 1920, quality: 80 }
+      { suffix: "small", width: 800, quality: 70 },
+      { suffix: "large", width: 1600, quality: 76 }
     ]) {
       const destination = path.join(outputAssets, stem + "-" + size.suffix + ".webp");
       await sharp(source, { failOn: "none" })
@@ -49,7 +49,7 @@ async function buildSite() {
         })
         .webp({
           quality: size.quality,
-          effort: 5,
+          effort: 6,
           smartSubsample: true
         })
         .toFile(destination);
