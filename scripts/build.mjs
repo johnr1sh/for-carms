@@ -20,8 +20,8 @@ async function buildSite() {
 
   const entries = await readdir(sourceAssets);
   const sources = entries.filter(name => /\.(jpe?g|png|webp)$/i.test(name));
-  if (sources.length !== 11) {
-    throw new Error("Expected 11 source photos, found " + sources.length + ".");
+  if (sources.length < 1) {
+    throw new Error("No source photos were found in assets/.");
   }
 
   let originalBytes = 0;
