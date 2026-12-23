@@ -30,6 +30,12 @@ The photo story uses three non-circular reveals: a rising wipe, a side wipe and 
 
 The site uses GSAP 3.15.1 with ScrollTrigger for the opening sequence, scroll progress, word-by-word reveal, floating hearts and closing message. The framework is loaded from a version-pinned jsDelivr CDN. Cormorant Garamond is used for display text and Manrope for supporting text through Google Fonts, with local system fallbacks if the font service is unavailable. Reduced-motion settings disable the additional motion and keep the story readable. The page also includes canonical, Open Graph, Twitter card, browser theme, search indexing, structured data and SVG favicon metadata. A sitemap and robots.txt are included for search crawlers.
 
+## Visual finish
+
+The story adds five alternating photo reveals, light sweeps, gentle desktop pointer depth, a small scene counter, and a replay link at the end. The reduced-motion layout assigns an image source to every scene and removes added movement while keeping the complete story available.
+
+The closing keepsake uses “Girly Heart in Pinks” by Katze2122 from [Openclipart](https://openclipart.org/detail/308447/girly-heart-in-pinks). Openclipart releases its artwork under the CC0 public-domain dedication. The page includes a CSS heart fallback if the remote SVG cannot load. [Openclipart sharing terms](https://openclipart.org/share).
+
 ## Deploy
 
 Vercel uses the build command and output directory in `vercel.json`. No environment variables are needed.
