@@ -119,8 +119,8 @@
 
     .story-run {
       position: relative;
-      height: 1100vh;
-      height: 1100dvh;
+      height: 2100vh;
+      height: 2100dvh;
       background: #17211f;
     }
     .story-stage {
@@ -144,7 +144,7 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      clip-path: circle(0% at 50% 50%);
+      clip-path: inset(100% 0 0 0);
       background: #17211f;
       will-change: clip-path;
     }
@@ -273,10 +273,10 @@
         <div class="opening-photo">
           <img
             src="assets/optimized/20261118_191557-large.webp"
-            srcset="assets/optimized/20261118_191557-small.webp 960w, assets/optimized/20261118_191557-large.webp 1920w"
+            srcset="assets/optimized/20261118_191557-small.webp 800w, assets/optimized/20261118_191557-large.webp 1600w"
             sizes="100vw"
-            width="1920"
-            height="1280"
+            width="1600"
+            height="1067"
             alt="A photo of Carmela and John Rish"
             fetchpriority="high"
             decoding="async">
@@ -428,7 +428,7 @@
         const item = slides[index];
         if (!item || item.image.dataset.loaded === "true") return;
         const base = "assets/optimized/" + item.image.dataset.file;
-        item.image.srcset = base + "-small.webp 960w, " + base + "-large.webp 1920w";
+        item.image.srcset = base + "-small.webp 800w, " + base + "-large.webp 1600w";
         item.image.src = base + "-large.webp";
         item.image.loading = index < 2 ? "eager" : "lazy";
         item.image.dataset.loaded = "true";
@@ -470,66 +470,65 @@
 
         const openingProgress = sectionProgress(opening, opening.querySelector(".opening-stage"));
         const heroExit = smooth((openingProgress - 0.08) / 0.58);
-
         openingPhoto.style.transform =
-          "translate3d(0," + (-openingProgress * 3) + "%,0) scale(" + (1.04 + openingProgress * .24) + ")";
+          "translate3d(0," + (-openingProgress * 2.5) + "%,0) scale(" + (1.04 + openingProgress * .2) + ")";
         openingCopy.style.transform =
-          "translate3d(0," + (-heroExit * 108) + "px," + (-heroExit * 150) + "px) rotateX(" +
-          (heroExit * 10) + "deg) scale(" + (1 - heroExit * .06) + ")";
+          "translate3d(0," + (-heroExit * 92) + "px,0) scale(" + (1 - heroExit * .035) + ")";
         openingCopy.style.opacity = String(1 - heroExit);
         openingCopy.style.visibility = heroExit > .99 ? "hidden" : "visible";
 
         const progress = sectionProgress(storyRun, storyStage);
-        const position = progress * (slides.length - 1);
+        const position = progress * slides.length;
         const active = Math.min(slides.length - 1, Math.floor(position));
         if (active !== lastLoaded) {
           ensureLoaded(active);
           ensureLoaded(active + 1);
-          ensureLoaded(active + 2);
           lastLoaded = active;
         }
 
         slides.forEach((item, index) => {
-          const local = clamp(position - index + 1);
-          const reveal = smooth(local);
-          const focal = index % 2 === 0 ? "50% 50%" : "54% 46%";
+          const local = position - index;
 
+          // Each new photograph rises into view as a clean vertical curtain.
+          // It finishes before its words begin to appear.
+          const imageReveal = smooth(local / .24);
           if (index === 0) {
             item.photo.style.clipPath = "none";
-            item.image.style.transform =
-              "perspective(1200px) translateZ(" + (position * 9) + "px) scale(" +
-              (1.08 + Math.min(position, 1) * .08) + ")";
           } else {
-            item.photo.style.clipPath = "circle(" + (reveal * 155) + "% at " + focal + ")";
-            item.image.style.transform =
-              "perspective(1200px) translateZ(" + (reveal * 115) + "px) scale(" +
-              (1.2 - reveal * .16) + ") translate3d(" + ((1 - reveal) * -2) + "%," +
-              ((1 - reveal) * 1.5) + "%,0) rotateZ(" + ((1 - reveal) * 2) + "deg)";
+            item.photo.style.clipPath = "inset(" + ((1 - imageReveal) * 100) + "% 0 0 0)";
           }
 
-          const enter = index === 0 ? 1 : smooth((position - index + .2) / .58);
-          const leave = smooth((position - index - .61) / .39);
+          const imageScale = 1.14 - imageReveal * .085;
+          const drift = (1 - imageReveal) * 1.4;
+          item.image.style.transform =
+            "scale(" + imageScale + ") translate3d(0," + drift + "%,0)";
+
+          // Give the viewer time to read. Text enters after the image settles,
+          // stays still through most of the scene, and leaves only near the end.
+          const enter = index === 0 ? 1 : smooth((local - .25) / .18);
+          const leave = index === slides.length - 1
+            ? 0
+            : smooth((local - .88) / .11);
           const opacity = clamp(enter * (1 - leave));
-          const y = (1 - enter) * 72 - leave * 58;
-          const z = (1 - enter) * -80 + leave * -45;
-          const tilt = (1 - enter) * 7 - leave * 5;
+          const y = (1 - enter) * 34 - leave * 24;
 
           item.copy.style.opacity = String(opacity);
-          item.copy.style.visibility = opacity > .015 ? "visible" : "hidden";
-          item.copy.style.transform =
-            "translate3d(0," + y + "px," + z + "px) rotateX(" + tilt +
-            "deg) scale(" + (.97 + enter * .03 - leave * .025) + ")";
+          item.copy.style.visibility = opacity > .01 ? "visible" : "hidden";
+          item.copy.style.transform = "translate3d(0," + y + "px,0)";
 
           item.lines.forEach((line, lineIndex) => {
-            const lineProgress = smooth((enter - lineIndex * .14) / .86);
-            const lineExit = leave * 42;
+            const lineProgress = index === 0
+              ? 1
+              : smooth((local - .27 - lineIndex * .055) / .16);
+            const lineExit = leave * 22;
             line.style.transform =
-              "translate3d(0," + ((1 - lineProgress) * 110 - lineExit) + "%,0)";
+              "translate3d(0," + ((1 - lineProgress) * 108 - lineExit) + "%,0)";
           });
 
-          item.paragraph.style.opacity = String(opacity * enter);
+          const paragraphEnter = index === 0 ? 1 : smooth((local - .39) / .16);
+          item.paragraph.style.opacity = String(opacity * paragraphEnter);
           item.paragraph.style.transform =
-            "translateY(" + ((1 - enter) * 20 - leave * 16) + "px)";
+            "translateY(" + ((1 - paragraphEnter) * 14 - leave * 12) + "px)";
         });
       };
 
@@ -538,8 +537,6 @@
       };
 
       ensureLoaded(0);
-      ensureLoaded(1);
-      ensureLoaded(2);
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule, { passive: true });
       reduceMotion.addEventListener?.("change", schedule);
