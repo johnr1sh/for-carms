@@ -2,28 +2,32 @@
 
 A personal second-monthsary page for Carmela.
 
-## Run the page
+## Run locally
 
-Open `index.html` in a browser. The page uses plain HTML, CSS, and JavaScript. It has no build step and no framework.
+Use Node.js 22 and npm:
+
+```sh
+npm install
+npm run build
+```
+
+Open `dist/index.html` after the build. The build creates the static site in `dist/`.
 
 ## Photos
 
-The page uses these three photo files in several places:
+Keep the 11 original photos in `assets/`. The build creates two WebP sizes for each photo:
 
-- `assets/bench.webp`
-- `assets/playful.webp`
-- `assets/together.webp`
+- 960px maximum dimension for smaller screens.
+- 1920px maximum dimension for larger screens.
 
-Keep the file names when you replace the photos.
+The page uses responsive `srcset` values. It also loads story photos as the visitor scrolls, with the next photos prepared ahead of time. The original files remain in the repository so they can be replaced later.
 
-## Design
+## Motion
 
-The page uses system fonts. It does not load web fonts or use an animation library.
+The opening photo moves with the scroll. The story then stays pinned while each photo is revealed with a circular mask. The text moves in and out with the same scroll progress. Scrolling backwards reverses the sequence.
 
-The photo changes use simple CSS transitions. The page reveals text and photos as they enter the screen. It also has a photo row that visitors can scroll by hand.
+The site uses plain HTML, CSS and JavaScript. There are no animation frameworks or external font requests. Reduced-motion settings show the photos as regular full-screen scenes.
 
-The page supports small screens and the reduced-motion setting.
+## Deploy
 
-## Publish
-
-Deploy the repository root as a static site on Vercel or GitHub Pages. No build command is needed.
+Vercel uses the build command and output directory in `vercel.json`. No environment variables are needed.
