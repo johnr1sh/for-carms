@@ -26,7 +26,7 @@ The page uses responsive `srcset` values. It loads the opening image first, then
 
 The opening photo moves with the scroll. A pinned horizontal-reading section follows it. Vertical scrolling moves one large sentence from right to left. The section measures its travel distance from the text width and viewport size, and it becomes a normal text block when reduced motion is enabled.
 
-The photo story uses three non-circular reveals: a rising wipe, a side wipe and a diagonal wipe. Text entrances alternate direction. Each photo settles before its words appear, and the words remain visible through most of each scene. Scrolling backwards reverses the sequence.
+The photo story uses three non-circular reveals: a rising wipe, a side wipe and a diagonal wipe. Images also drift in alternating directions, scale into place and receive a brief soft light sweep. Headings reveal through clipped lines with alternating vertical and horizontal movement, subtle 3D rotation and blur-to-sharp focus. Supporting text follows with its own delayed focus and spacing transition. The opening title rises through separate masks, the scroll cue pulses gently, and the closing note reveals when it enters view. Scrolling backwards reverses the scroll-linked effects.
 
 The site uses plain HTML, CSS and JavaScript. There are no animation frameworks or external font requests. Reduced-motion settings show the photos as regular full-screen scenes.
 
