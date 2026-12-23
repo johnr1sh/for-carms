@@ -518,6 +518,15 @@
       margin:0; color:#fceaf1; font:italic clamp(1.25rem,2.8vw,1.65rem)/1.2 var(--serif);
       letter-spacing:.015em;
     }
+    .closing-message {
+      display:grid; gap:12px; max-width:440px; margin:8px auto 10px;
+      color:#f8dce8; font:400 clamp(14px,2vw,16px)/1.65 var(--sans);
+      text-align:center;
+    }
+    .closing-message p { margin:0; }
+    .closing-message .closing-love {
+      margin-top:5px; color:#fff; font:italic clamp(20px,3vw,26px)/1.35 var(--serif);
+    }
     .back-to-start {
       display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:12px;
       margin-top:7px; padding:10px 17px; border:1px solid rgba(244,184,207,.4);
@@ -554,7 +563,7 @@
 <body>
   <main>
     <div class="page-progress" aria-hidden="true"><span></span></div>
-    <section class="opening" id="top" aria-label="A message for Carmela">
+    <section class="opening" id="top" aria-label="A message for bebe">
       <div class="opening-stage">
         <div class="opening-photo">
           <img
@@ -563,14 +572,14 @@
             sizes="100vw"
             width="1600"
             height="1067"
-            alt="A photo of Carmela and John Rish"
+            alt="A photo of bebe and John Rish"
             fetchpriority="high"
             decoding="async">
         </div>
         <div class="opening-shade"></div>
         <div class="opening-copy" id="openingCopy">
-          <h1><span class="opening-title-line"><span>Two months,</span></span><span class="opening-title-line"><span><em>my Carms.</em></span></span></h1>
-          <p>A little something for you. ♡</p>
+          <h1><span class="opening-title-line"><span>Hello,</span></span><span class="opening-title-line"><span><em>bebe!</em></span></span></h1>
+          <p>How are you?</p>
         </div>
         <div class="scroll-cue">Scroll a little</div>
       </div>
@@ -582,7 +591,7 @@
           <span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span>
         </div>
         <div class="word-track" id="wordTrack">
-          <p class="word-line" id="wordLine"><span class="word-token">Just</span> <span class="word-token">us.</span> <em><span class="word-token">Always</span> <span class="word-token">a</span> <span class="word-token">good</span> <span class="word-token">idea.</span></em></p>
+          <p class="word-line" id="wordLine"><span class="word-token">It's</span> <span class="word-token">been</span> <span class="word-token">two</span> <span class="word-token">months</span> <span class="word-token">since</span> <span class="word-token">you</span> <em><span class="word-token">said</span> <span class="word-token">yes.</span></em></p>
         </div>
       </div>
     </section>
@@ -603,8 +612,14 @@
         <span class="heart-glyph">♥</span>
         <img src="https://openclipart.org/download/308447" alt="" width="180" height="160" loading="lazy" decoding="async" referrerpolicy="no-referrer">
       </div>
-      <p class="end-note-line">Made for you, bebe. ♡</p>
-      <a class="back-to-start" href="#top">Again? <span aria-hidden="true">↑</span></a>
+      <div class="closing-message">
+        <p>I'm sorry I don't have a physical gift for you.</p>
+        <p>For now, this is my second digital gift. Next time, I'll make it different.</p>
+        <p>I promise to make more fun memories with you.</p>
+        <p>I hope you love me as much as I love you.</p>
+        <p class="closing-love">Love you, bebe!<br>Happy mot², bebe. ♡</p>
+      </div>
+      <a class="back-to-start" href="#top">Read it again <span aria-hidden="true">↑</span></a>
     </div>
     <!-- Artwork source: “Girly Heart in Pinks” by Katze2122, Openclipart, CC0. https://openclipart.org/detail/308447/girly-heart-in-pinks -->
   </footer>
@@ -612,21 +627,21 @@
   <script>
     (() => {
       const stories = [
-        { file: "20261118_191557", first: "My favourite", second: "view.", copy: "" },
-        { file: "20261118_191657", first: "You, being", second: "you.", copy: "" },
-        { file: "20261122_155105", first: "A little", second: "bit of magic.", copy: "" },
-        { file: "20261213_205623", first: "Caught in", second: "a good moment.", copy: "" },
-        { file: "DecoPic_20261127_205652", first: "That night.", second: "Our night.", copy: "" },
-        { file: "IMG_20261004_092617", first: "My kind", second: "of Sunday.", copy: "" },
-        { file: "Messenger_creation_2E232794-25DE-4C22-B8EF-0CE2463061CC", first: "No need", second: "for a pose.", copy: "" },
-        { file: "Messenger_creation_5447E956-733D-4D05-B144-00D79E87B100", first: "There you are.", second: "My girl.", copy: "" },
-        { file: "Messenger_creation_CFFC8525-AD05-49C0-8373-DD09EB8430CC", first: "One for", second: "the memories.", copy: "" },
-        { file: "Messenger_creation_ED00120A-93C6-44A5-A1E6-740003D2E669", first: "Happy monthsary,", second: "bebe.", copy: "" },
-        { file: "Messenger_creation_7F9885F7-5ABF-473A-85BA-2C49A13EE7CC", first: "This one", second: "stays with me.", copy: "" },
-        { file: "Messenger_creation_CFD93CA9-1740-4E4C-9F3E-B6031B11D91D", first: "My happy", second: "little place.", copy: "" },
-        { file: "Messenger_creation_E657151E-351D-4E67-AEAF-29B1E63B235D", first: "A moment", second: "worth keeping.", copy: "" },
-        { file: "Messenger_creation_F6B862FE-9DC6-489F-AC26-0546C190980B", first: "Still smiling.", second: "Still you.", copy: "" },
-        { file: "d392cd2e2a0145d52a2ececcbf99560e", first: "To more", second: "of this. ♡", copy: "" }
+        { file: "20261118_191557", first: "You're the", second: "prettiest woman.", copy: "" },
+        { file: "20261118_191657", first: "I love", second: "your smile.", copy: "" },
+        { file: "20261122_155105", first: "My girl", second: "and my best friend.", copy: "" },
+        { file: "20261213_205623", first: "I like being", second: "with you.", copy: "" },
+        { file: "DecoPic_20261127_205652", first: "I still remember", second: "that night.", copy: "" },
+        { file: "IMG_20261004_092617", first: "Our Sundays", second: "are special to me.", copy: "" },
+        { file: "Messenger_creation_2E232794-25DE-4C22-B8EF-0CE2463061CC", first: "I enjoy", second: "our little talks.", copy: "" },
+        { file: "Messenger_creation_5447E956-733D-4D05-B144-00D79E87B100", first: "You make", second: "me happy.", copy: "" },
+        { file: "Messenger_creation_CFFC8525-AD05-49C0-8373-DD09EB8430CC", first: "I'm glad", second: "I have you.", copy: "" },
+        { file: "Messenger_creation_ED00120A-93C6-44A5-A1E6-740003D2E669", first: "Happy second", second: "monthsary, bebe!", copy: "" },
+        { file: "Messenger_creation_7F9885F7-5ABF-473A-85BA-2C49A13EE7CC", first: "I want", second: "more days like this.", copy: "" },
+        { file: "Messenger_creation_CFD93CA9-1740-4E4C-9F3E-B6031B11D91D", first: "Thank you", second: "for being you.", copy: "" },
+        { file: "Messenger_creation_E657151E-351D-4E67-AEAF-29B1E63B235D", first: "I am grateful", second: "for you.", copy: "" },
+        { file: "Messenger_creation_F6B862FE-9DC6-489F-AC26-0546C190980B", first: "I love", second: "making you smile.", copy: "" },
+        { file: "d392cd2e2a0145d52a2ececcbf99560e", first: "More fun", second: "with you, bebe.", copy: "" }
       ];
 
       const opening = document.querySelector(".opening");
@@ -669,7 +684,7 @@
         const photo = document.createElement("div");
         photo.className = "story-photo";
         const image = document.createElement("img");
-        image.alt = "A memory with Carmela";
+        image.alt = "A memory with bebe";
         image.decoding = "async";
         image.sizes = "100vw";
         image.dataset.file = story.file;
