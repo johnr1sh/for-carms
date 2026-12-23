@@ -39,7 +39,7 @@ async function buildSite() {
       { suffix: "large", width: 1920, quality: 80 }
     ]) {
       const destination = path.join(outputAssets, stem + "-" + size.suffix + ".webp");
-      await sharp(source)
+      await sharp(source, { failOn: "none" })
         .rotate()
         .resize({
           width: size.width,
