@@ -117,6 +117,59 @@
       content: "";
     }
 
+    .word-run {
+      position: relative;
+      height: 240vh;
+      background: #e7b5aa;
+      color: #14201d;
+      overflow: clip;
+    }
+    .word-stage {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,.12), transparent 42%),
+        #e7b5aa;
+    }
+    .word-stage::before,
+    .word-stage::after {
+      position: absolute;
+      right: 0;
+      left: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(20,32,29,.3), transparent);
+      content: "";
+      pointer-events: none;
+    }
+    .word-stage::before { top: 17%; }
+    .word-stage::after { bottom: 17%; }
+    .word-track {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: max-content;
+      transform: translate3d(100vw, -50%, 0);
+      will-change: transform;
+    }
+    .word-line {
+      margin: 0;
+      padding: 0 10vw 0 0;
+      color: #14201d;
+      font: 400 clamp(4.25rem, 10.2vw, 10rem)/.92 var(--serif);
+      letter-spacing: -.075em;
+      white-space: nowrap;
+    }
+    .word-line em {
+      color: #fff8f0;
+      font-weight: 400;
+    }
+
     .story-run {
       position: relative;
       height: 2100vh;
@@ -226,9 +279,36 @@
       .story-copy p { max-width: 340px; }
     }
 
+    @media (max-width: 700px) {
+      .word-line {
+        font-size: clamp(3.25rem, 14vw, 5.6rem);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .opening,
+      .word-run,
       .story-run { height: auto; }
+      .word-run { padding: 28px 0; }
+      .word-stage {
+        position: relative;
+        height: auto;
+        min-height: 300px;
+        overflow: hidden;
+      }
+      .word-track {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: auto;
+        padding: 0 22px;
+        transform: none !important;
+      }
+      .word-line {
+        padding: 0;
+        white-space: normal;
+        text-align: center;
+      }
       .opening-stage {
         position: relative;
         height: 100svh;
@@ -287,6 +367,14 @@
           <p>Almost four months since we first talked.<br>Two months of calling you my girlfriend.</p>
         </div>
         <div class="scroll-cue">Scroll a little</div>
+      </div>
+    </section>
+
+    <section class="word-run" id="letterRun" aria-label="A little thought for you">
+      <div class="word-stage" id="wordStage">
+        <div class="word-track" id="wordTrack">
+          <p class="word-line" id="wordLine">I want more ordinary days with you, <em>my favourite person.</em></p>
+        </div>
       </div>
     </section>
 
@@ -374,6 +462,10 @@
       const openingPhoto = document.querySelector(".opening-photo img");
       const openingCopy = document.getElementById("openingCopy");
       const storyRun = document.getElementById("ourStory");
+      const wordRun = document.getElementById("letterRun");
+      const wordStage = document.getElementById("wordStage");
+      const wordTrack = document.getElementById("wordTrack");
+      const wordLine = document.getElementById("wordLine");
       const storyStage = document.getElementById("storyStage");
       const storySlides = document.getElementById("storySlides");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -448,13 +540,14 @@
       let lastLoaded = -1;
       const paint = () => {
         frame = 0;
-        if (!opening.isConnected || !storyRun.isConnected) return;
+        if (!opening.isConnected || !wordRun.isConnected || !storyRun.isConnected) return;
 
         if (reduceMotion.matches) {
           openingPhoto.style.transform = "none";
           openingCopy.style.transform = "none";
           openingCopy.style.opacity = "1";
           openingCopy.style.visibility = "visible";
+          wordTrack.style.transform = "none";
           slides.forEach(item => {
             item.photo.style.clipPath = "none";
             item.image.style.transform = "none";
@@ -477,6 +570,10 @@
         openingCopy.style.opacity = String(1 - heroExit);
         openingCopy.style.visibility = heroExit > .99 ? "hidden" : "visible";
 
+        const wordProgress = sectionProgress(wordRun, wordStage);
+        const wordOffset = window.innerWidth - (window.innerWidth + wordLine.scrollWidth) * wordProgress;
+        wordTrack.style.transform = "translate3d(" + wordOffset + "px,-50%,0)";
+
         const progress = sectionProgress(storyRun, storyStage);
         const position = progress * slides.length;
         const active = Math.min(slides.length - 1, Math.floor(position));
@@ -494,8 +591,16 @@
           const imageReveal = smooth(local / .24);
           if (index === 0) {
             item.photo.style.clipPath = "none";
+          } else if (index % 3 === 1) {
+            item.photo.style.clipPath =
+              "inset(0 0 " + ((1 - imageReveal) * 100) + "% 0)";
+          } else if (index % 3 === 2) {
+            item.photo.style.clipPath =
+              "inset(0 " + ((1 - imageReveal) * 100) + "% 0 0)";
           } else {
-            item.photo.style.clipPath = "inset(" + ((1 - imageReveal) * 100) + "% 0 0 0)";
+            const diagonal = Math.min(100, imageReveal * 100 + 18);
+            item.photo.style.clipPath =
+              "polygon(0 0," + (imageReveal * 100) + "% 0," + diagonal + "% 100%,0 100%)";
           }
 
           const imageScale = 1.14 - imageReveal * .085;
@@ -521,8 +626,9 @@
               ? 1
               : smooth((local - .27 - lineIndex * .055) / .16);
             const lineExit = leave * 22;
-            line.style.transform =
-              "translate3d(0," + ((1 - lineProgress) * 108 - lineExit) + "%,0)";
+            line.style.transform = index % 2 === 0
+              ? "translate3d(0," + ((1 - lineProgress) * 108 - lineExit) + "%,0)"
+              : "translate3d(" + ((1 - lineProgress) * 108 - lineExit) + "%,0,0)";
           });
 
           const paragraphEnter = index === 0 ? 1 : smooth((local - .39) / .16);
@@ -536,10 +642,27 @@
         if (!frame) frame = requestAnimationFrame(paint);
       };
 
+      const measureWordRun = () => {
+        if (reduceMotion.matches) {
+          wordRun.style.height = "auto";
+          return;
+        }
+        const horizontalDistance = window.innerWidth + wordLine.scrollWidth;
+        const verticalDistance = Math.max(window.innerHeight * 1.5, horizontalDistance * 1.18);
+        wordRun.style.height = (window.innerHeight + verticalDistance) + "px";
+      };
+
+      measureWordRun();
       ensureLoaded(0);
       window.addEventListener("scroll", schedule, { passive: true });
-      window.addEventListener("resize", schedule, { passive: true });
-      reduceMotion.addEventListener?.("change", schedule);
+      window.addEventListener("resize", () => {
+        measureWordRun();
+        schedule();
+      }, { passive: true });
+      reduceMotion.addEventListener?.("change", () => {
+        measureWordRun();
+        schedule();
+      });
       schedule();
     })();
   </script>
