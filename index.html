@@ -638,8 +638,14 @@
             item.copy.style.opacity = "1";
             item.copy.style.visibility = "visible";
             item.copy.style.transform = "none";
-            item.lines.forEach(line => { line.style.transform = "none"; });
+            item.lines.forEach(line => {
+              line.style.transform = "none";
+              line.style.filter = "none";
+              line.style.opacity = "1";
+            });
             item.paragraph.style.opacity = "1";
+            item.paragraph.style.filter = "none";
+            item.paragraph.style.letterSpacing = "normal";
             item.paragraph.style.transform = "none";
           });
           return;
