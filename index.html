@@ -3,17 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101b1a">
-  <meta name="description" content="A little second-monthsary page for Carmela, made by John Rish.">
-  <title>Hi, My Bebe Carmela!</title>
+  <meta name="theme-color" content="#1a1118">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A little photo story for Carmela, made with love by John Rish for their second monthsary.">
+  <meta name="author" content="John Rish">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="canonical" href="https://for-carms-git-main-john-rish-ladicas-projects.vercel.app/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="For Carms">
+  <meta property="og:title" content="Hi, My Bebe Carmela!">
+  <meta property="og:description" content="A little photo story for Carmela, made with love by John Rish for their second monthsary.">
+  <meta property="og:url" content="https://for-carms-git-main-john-rish-ladicas-projects.vercel.app/">
+  <meta property="og:image" content="https://for-carms-git-main-john-rish-ladicas-projects.vercel.app/assets/optimized/20261118_191557-large.webp">
+  <meta property="og:image:alt" content="A photo from John Rish and Carmela's story">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hi, My Bebe Carmela!">
+  <meta name="twitter:description" content="A little photo story for Carmela, made with love by John Rish.">
+  <meta name="twitter:image" content="https://for-carms-git-main-john-rish-ladicas-projects.vercel.app/assets/optimized/20261118_191557-large.webp">
+  <title>Hi, My Bebe Carmela! | For Carms</title>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "For Carms",
+      "url": "https://for-carms-git-main-john-rish-ladicas-projects.vercel.app/",
+      "description": "A little photo story for Carmela, made with love by John Rish for their second monthsary.",
+      "inLanguage": "en",
+      "author": { "@type": "Person", "name": "John Rish" }
+    }
+  </script>
   <style>
     :root {
       color-scheme: dark;
-      --ink: #101b1a;
-      --cream: #f4eee4;
-      --accent: #e7b5aa;
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: Arial, Helvetica, sans-serif;
+      --ink: #1a1118;
+      --cream: #fff2f6;
+      --accent: #f0afc8;
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Manrope", Arial, Helvetica, sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -28,12 +63,14 @@
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
     ::selection { background: var(--accent); color: var(--ink); }
     main { width: 100%; overflow: clip; }
+    .page-progress { position:fixed; z-index:100; top:0; left:0; width:100%; height:3px; pointer-events:none; background:rgba(255,224,235,.12); }
+    .page-progress span { display:block; width:100%; height:100%; background:linear-gradient(90deg,#e98db4,#ffd9e7); box-shadow:0 0 14px rgba(243,168,197,.55); transform:scaleX(0); transform-origin:left center; }
 
     .opening {
       position: relative;
       height: 175vh;
       height: 175dvh;
-      background: #17211f;
+      background: #21151e;
     }
     .opening-stage {
       position: sticky;
@@ -42,7 +79,7 @@
       height: 100dvh;
       overflow: hidden;
       perspective: 1200px;
-      background: #17211f;
+      background: #21151e;
     }
     .opening-photo,
     .opening-shade {
@@ -59,8 +96,8 @@
     .story-shade {
       pointer-events: none;
       background:
-        linear-gradient(0deg, rgba(7, 15, 14, .78), rgba(7, 15, 14, .08) 58%, rgba(7, 15, 14, .27)),
-        linear-gradient(90deg, rgba(7, 15, 14, .12), rgba(7, 15, 14, .08));
+        linear-gradient(0deg, rgba(15, 7, 14, .78), rgba(15, 7, 14, .08) 58%, rgba(15, 7, 14, .27)),
+        linear-gradient(90deg, rgba(15, 7, 14, .12), rgba(15, 7, 14, .08));
     }
     .opening-copy {
       position: absolute;
@@ -120,8 +157,8 @@
     .word-run {
       position: relative;
       height: 240vh;
-      background: #e7b5aa;
-      color: #14201d;
+      background: #f0afc8;
+      color: #351b2a;
       overflow: clip;
     }
     .word-stage {
@@ -135,7 +172,7 @@
       isolation: isolate;
       background:
         linear-gradient(115deg, rgba(255,255,255,.12), transparent 42%),
-        #e7b5aa;
+        #f0afc8;
     }
     .word-stage::before,
     .word-stage::after {
@@ -149,6 +186,15 @@
     }
     .word-stage::before { top: 17%; }
     .word-stage::after { bottom: 17%; }
+    .floating-hearts { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+    .floating-hearts span { position:absolute; bottom:-12%; color:rgba(91,35,62,.22); font:400 clamp(2rem,4vw,4.5rem)/1 var(--serif); will-change:transform,opacity; }
+    .floating-hearts span:nth-child(1) { left:8%; }
+    .floating-hearts span:nth-child(2) { left:24%; font-size:2.5rem; }
+    .floating-hearts span:nth-child(3) { left:43%; }
+    .floating-hearts span:nth-child(4) { left:63%; font-size:3rem; }
+    .floating-hearts span:nth-child(5) { left:79%; }
+    .floating-hearts span:nth-child(6) { left:92%; font-size:2.2rem; }
+    .word-token { display:inline-block; will-change:transform,opacity,filter; }
     .word-track {
       position: absolute;
       top: 50%;
@@ -160,7 +206,7 @@
     .word-line {
       margin: 0;
       padding: 0 10vw 0 0;
-      color: #14201d;
+      color: #351b2a;
       font: 400 clamp(4.25rem, 10.2vw, 10rem)/.92 var(--serif);
       letter-spacing: -.075em;
       white-space: nowrap;
@@ -174,7 +220,7 @@
       position: relative;
       height: 2100vh;
       height: 2100dvh;
-      background: #17211f;
+      background: #21151e;
     }
     .story-stage {
       position: sticky;
@@ -184,7 +230,7 @@
       overflow: hidden;
       isolation: isolate;
       perspective: 1200px;
-      background: #17211f;
+      background: #21151e;
     }
     .story-slide {
       position: absolute;
@@ -198,7 +244,7 @@
       inset: 0;
       overflow: hidden;
       clip-path: inset(100% 0 0 0);
-      background: #17211f;
+      background: #21151e;
       will-change: clip-path;
     }
     .story-slide:first-child .story-photo { clip-path: none; }
@@ -211,8 +257,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(0deg, rgba(7, 15, 14, .8), rgba(7, 15, 14, .12) 64%, rgba(7, 15, 14, .3)),
-        linear-gradient(90deg, rgba(7, 15, 14, .14), rgba(7, 15, 14, .05));
+        linear-gradient(0deg, rgba(15, 7, 14, .8), rgba(15, 7, 14, .12) 64%, rgba(15, 7, 14, .3)),
+        linear-gradient(90deg, rgba(15, 7, 14, .14), rgba(15, 7, 14, .05));
     }
     .story-copy {
       position: absolute;
@@ -348,25 +394,8 @@
     /* Opening title: each line rises through its own mask. */
     .opening-copy h1 { overflow: visible; }
     .opening-title-line { display:block; overflow:hidden; padding:.035em .06em .09em; }
-    .opening-title-line > span {
-      display:block;
-      animation: openingRise 1.15s cubic-bezier(.2,.75,.2,1) both;
-    }
-    .opening-title-line:nth-child(2) > span { animation-delay:.16s; }
-    @keyframes openingRise {
-      from { opacity:0; filter:blur(12px); transform:translate3d(0,115%,0) rotate(2deg); }
-      to { opacity:1; filter:blur(0); transform:translate3d(0,0,0) rotate(0); }
-    }
-    .opening-copy p { animation:openingParagraph 1s .55s both; }
-    @keyframes openingParagraph {
-      from { opacity:0; filter:blur(8px); transform:translate3d(0,18px,0); }
-      to { opacity:1; filter:blur(0); transform:translate3d(0,0,0); }
-    }
-    .scroll-cue::after { transform-origin:top; animation:cuePulse 1.6s ease-in-out infinite; }
-    @keyframes cuePulse {
-      0%,100% { transform:scaleY(.55); opacity:.45; }
-      50% { transform:scaleY(1); opacity:1; }
-    }
+    .opening-title-line > span { display:block; }
+    .scroll-cue { will-change:opacity; }
     .opening-photo img,.story-photo img { backface-visibility:hidden; }
     .story-photo::before {
       position:absolute; z-index:2; inset:-15%; content:""; pointer-events:none;
@@ -396,10 +425,11 @@
     .end-note.is-visible span { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
     @media(max-width:700px) {
       .story-photo::before { display:none; }
-      .opening-title-line > span { animation-duration:.9s; }
     }
     @media(prefers-reduced-motion:reduce) {
-      .opening-title-line > span,.opening-copy p,.scroll-cue::after { animation:none!important; }
+      .opening-title-line > span,.opening-copy p,.scroll-cue { animation:none!important; }
+      .floating-hearts { display:none; }
+      .page-progress { display:none; }
       .opening-title-line { overflow:visible; }
       .end-note::before,.end-note span { transition:none!important; opacity:1; transform:none; filter:none; }
     }
@@ -408,6 +438,7 @@
 </head>
 <body>
   <main>
+    <div class="page-progress" aria-hidden="true"><span></span></div>
     <section class="opening" aria-label="A message for Carmela">
       <div class="opening-stage">
         <div class="opening-photo">
@@ -432,8 +463,11 @@
 
     <section class="word-run" id="letterRun" aria-label="A little thought for you">
       <div class="word-stage" id="wordStage">
+        <div class="floating-hearts" aria-hidden="true">
+          <span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+        </div>
         <div class="word-track" id="wordTrack">
-          <p class="word-line" id="wordLine">I want more ordinary days with you, <em>my favourite person.</em></p>
+          <p class="word-line" id="wordLine"><span class="word-token">I</span> <span class="word-token">want</span> <span class="word-token">more</span> <span class="word-token">ordinary</span> <span class="word-token">days</span> <span class="word-token">with</span> <span class="word-token">you,</span> <em><span class="word-token">my</span> <span class="word-token">favourite</span> <span class="word-token">person.</span></em></p>
         </div>
       </div>
     </section>
@@ -753,17 +787,57 @@
       };
 
       const footer = document.querySelector(".end-note");
-      if ("IntersectionObserver" in window && footer) {
-        const footerObserver = new IntersectionObserver(entries => {
-          if (entries.some(entry => entry.isIntersecting)) {
-            footer.classList.add("is-visible");
-            footerObserver.disconnect();
-          }
-        }, { threshold: .35 });
-        footerObserver.observe(footer);
-      } else if (footer) {
-        footer.classList.add("is-visible");
-      }
+      const initMotionFramework = () => {
+        const gsap = window.gsap;
+        const ScrollTrigger = window.ScrollTrigger;
+        if (!gsap || !ScrollTrigger) {
+          if (footer) footer.classList.add("is-visible");
+          return;
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+        const motion = gsap.matchMedia();
+        motion.add("(prefers-reduced-motion: no-preference)", () => {
+          const context = gsap.context(() => {
+            gsap.timeline({ defaults: { ease: "power4.out" } })
+              .fromTo(".opening-title-line > span",
+                { yPercent: 125, opacity: 0, filter: "blur(12px)" },
+                { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 1.15, stagger: .17 })
+              .fromTo(".opening-copy p",
+                { y: 24, opacity: 0, filter: "blur(8px)" },
+                { y: 0, opacity: 1, filter: "blur(0px)", duration: .9 }, .52);
+
+            gsap.to(".scroll-cue", { opacity: .55, duration: 1.4, repeat: -1, yoyo: true, ease: "sine.inOut" });
+            gsap.to(".page-progress span", {
+              scaleX: 1, ease: "none",
+              scrollTrigger: { trigger: document.documentElement, start: "top top", end: "max", scrub: true }
+            });
+            gsap.fromTo(".word-token",
+              { y: 28, opacity: .28, filter: "blur(6px)" },
+              {
+                y: 0, opacity: 1, filter: "blur(0px)", stagger: .045, ease: "none",
+                scrollTrigger: { trigger: wordRun, start: "top 85%", end: "bottom 15%", scrub: .5 }
+              });
+            gsap.utils.toArray(".floating-hearts span").forEach((heart, index) => {
+              gsap.fromTo(heart,
+                { y: 90, x: 0, opacity: 0, rotation: -14 },
+                {
+                  y: () => -window.innerHeight - 140,
+                  x: index % 2 ? 26 : -22,
+                  opacity: .28, rotation: 14,
+                  duration: 9 + index * 1.35, delay: index * 1.35,
+                  repeat: -1, ease: "none"
+                });
+            });
+            ScrollTrigger.create({
+              trigger: footer, start: "top 86%", once: true,
+              onEnter: () => footer.classList.add("is-visible")
+            });
+          });
+          return () => context.revert();
+        });
+      };
+      window.addEventListener("load", initMotionFramework, { once: true });
 
       measureWordRun();
       ensureLoaded(0);
