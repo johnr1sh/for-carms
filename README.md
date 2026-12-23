@@ -15,12 +15,12 @@ Open `dist/index.html` after the build. The build creates the static site in `di
 
 ## Photos
 
-Keep the 11 original photos in `assets/`. The build creates two compressed WebP versions for each photo:
+Keep the original photos in `assets/`. The story currently uses all 15 photos. The build compresses every photo into two WebP versions before deployment:
 
 - 800px maximum width at quality 70 for smaller screens.
 - 1600px maximum width at quality 76 for larger screens.
 
-The page uses responsive `srcset` values. It loads the opening image first, then prepares the next story photo as the visitor scrolls. The original photos remain in the repository so they can be replaced later.
+The page uses responsive `srcset` values. It loads the opening image first, then prepares the next story photo as the visitor scrolls. The source photos remain in the repository so they can be replaced later. The deployed `dist/` folder contains the smaller WebP versions, not the original full-size files.
 
 ## Motion
 
