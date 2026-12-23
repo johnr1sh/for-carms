@@ -3,379 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#191614">
-<meta name="description" content="A small second-monthsary page for Carmela, made by John Rish.">
+<meta name="theme-color" content="#101b1a">
+<meta name="description" content="A little second-monthsary page for Carmela, made by John Rish.">
 <title>Hi, My Bebe Carmela!</title>
 <style>
-:root {
-  --dark: #191614;
-  --cream: #eee7dc;
-  --soft: #c9bdb0;
-  --pink: #d7aaa0;
-  --serif: Georgia, "Times New Roman", serif;
-  --plain: Arial, Helvetica, sans-serif;
-}
-* { box-sizing: border-box; }
-html { background: var(--dark); scroll-behavior: smooth; }
-body { margin: 0; background: var(--dark); color: var(--cream); font-family: var(--plain); overflow-x: hidden; }
-img { display: block; width: 100%; height: 100%; object-fit: cover; }
-figure { margin: 0; }
-::selection { background: var(--pink); color: var(--dark); }
-
-.hero {
-  min-height: 640px;
-  height: 100svh;
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  text-align: center;
-}
-.hero-photo { position: absolute; inset: 0; }
-.hero-photo img { object-position: center 38%; filter: brightness(.52); transform: scale(1.04); animation: settle 2.5s ease-out both; }
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #100d0b25 0%, #100d0b35 55%, var(--dark) 100%);
-}
-.hero-copy { position: relative; z-index: 1; padding: 24px; animation: arrive 1.2s ease-out both; }
-.hero h1 {
-  max-width: 1000px;
-  margin: 0;
-  font: 400 clamp(4rem, 12vw, 9rem)/.9 var(--serif);
-  letter-spacing: -.065em;
-}
-.hero h1 span { display: block; color: var(--pink); font-style: italic; }
-.hero p { margin: 28px 0 0; font-size: 13px; letter-spacing: .04em; color: #f0e7dd; }
-
-section { position: relative; }
-.words {
-  min-height: 68svh;
-  padding: 13vh 9vw;
-  display: grid;
-  place-items: center;
-  text-align: center;
-}
-.words-inner { max-width: 960px; }
-.words h2, .scene h2, .end h2 {
-  margin: 0;
-  font: 400 clamp(3rem, 8vw, 7rem)/.98 var(--serif);
-  letter-spacing: -.06em;
-}
-.words h2 em, .scene h2 em, .end h2 em { color: var(--pink); font-weight: 400; }
-.words p, .story-copy p {
-  max-width: 500px;
-  margin: 24px auto 0;
-  color: var(--soft);
-  font-size: 15px;
-  line-height: 1.8;
-}
-.scene {
-  height: 108svh;
-  min-height: 640px;
-  position: relative;
-  overflow: hidden;
-}
-.scene-photo {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-.scene-photo img {
-  filter: brightness(.53);
-  transform: scale(1.06);
-  transition: transform 1.8s ease, filter 1.4s ease;
-}
-.scene-photo.shown img { transform: scale(1); filter: brightness(.58); }
-.scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, var(--dark), transparent 24%, transparent 72%, var(--dark));
-  pointer-events: none;
-}
-.scene-copy {
-  position: absolute;
-  z-index: 1;
-  left: 8%;
-  right: 8%;
-  bottom: 13%;
-  text-align: center;
-}
-.scene-copy p { margin: 18px auto 0; color: #e7d9ce; font-size: 13px; }
-
-.story {
-  max-width: 1380px;
-  min-height: 95svh;
-  margin: auto;
-  padding: 13vh 8vw;
-  display: grid;
-  grid-template-columns: .9fr 1.1fr;
-  gap: 8vw;
-  align-items: center;
-}
-.story.reverse { grid-template-columns: 1.1fr .9fr; }
-.story.reverse .story-photo { order: 0; }
-.story.reverse .story-copy { order: 1; }
-.story-photo {
-  height: min(78vh, 780px);
-  min-height: 430px;
-  overflow: hidden;
-  background: #29231f;
-  clip-path: inset(7% 7%);
-  transition: clip-path 1.1s ease;
-}
-.story-photo img {
-  transform: scale(1.08);
-  transition: transform 1.6s ease;
-  filter: saturate(.9);
-}
-.story-photo.shown { clip-path: inset(0); }
-.story-photo.shown img { transform: scale(1); }
-.story-copy h2 {
-  max-width: 620px;
-  margin: 0;
-  font: 400 clamp(2.8rem, 6.5vw, 6rem)/1 var(--serif);
-  letter-spacing: -.06em;
-}
-.story-copy h2 em { color: var(--pink); font-weight: 400; }
-.story-copy p { margin: 24px 0 0; }
-
-.photo-page { padding: 13vh 6vw 16vh; max-width: 1550px; margin: auto; }
-.photo-page h2 {
-  margin: 0 0 8vh;
-  text-align: center;
-  font: 400 clamp(3rem, 7vw, 6.5rem)/1 var(--serif);
-  letter-spacing: -.06em;
-}
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 9vh 3vw;
-  align-items: start;
-}
-.photo-item { grid-column: span 5; }
-.photo-item:nth-child(2) { grid-column: 8 / span 5; margin-top: 17vh; }
-.photo-item:nth-child(3) { grid-column: 2 / span 5; }
-.photo-item:nth-child(4) { grid-column: 8 / span 5; margin-top: 10vh; }
-.photo-item:nth-child(5) { grid-column: 2 / span 5; margin-top: 4vh; }
-.photo-item .photo-box { height: min(72vh, 700px); overflow: hidden; background: #29231f; }
-.photo-item img { transform: scale(1.06); transition: transform 1.4s ease; filter: saturate(.9); }
-.photo-item.shown img { transform: scale(1); }
-.photo-item figcaption { margin-top: 14px; color: #d7c8bb; font: italic 17px var(--serif); }
-
-.photo-row {
-  padding: 9vh 0 13vh;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #8f7770 transparent;
-}
-.photo-row-inner { display: flex; width: max-content; gap: 18px; padding: 0 6vw; }
-.photo-row figure {
-  width: clamp(210px, 27vw, 360px);
-  height: clamp(270px, 35vw, 440px);
-  padding: 9px 9px 34px;
-  background: #eee7dc;
-  transform: rotate(-1.5deg);
-}
-.photo-row figure:nth-child(even) { transform: rotate(1.5deg) translateY(18px); }
-.photo-row img { filter: saturate(.9); }
-
-.letter {
-  min-height: 100svh;
-  padding: 14vh 9vw;
-  display: grid;
-  place-items: center;
-  background: #211b18;
-}
-.letter-inner { width: 100%; max-width: 760px; padding: 7vh 0; border-top: 1px solid #ffffff35; border-bottom: 1px solid #ffffff35; }
-.letter h2 { margin: 0 0 32px; font: 400 clamp(3rem, 7vw, 6rem)/1 var(--serif); letter-spacing: -.06em; }
-.letter p { max-width: 660px; color: #e1d5c9; font: 400 17px/1.9 var(--serif); }
-.letter .sign { margin-top: 38px; color: var(--pink); font-style: italic; }
-
-.end {
-  min-height: 90svh;
-  height: 105svh;
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  text-align: center;
-}
-.end img { position: absolute; inset: 0; filter: brightness(.43); }
-.end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--dark), transparent 35%, #100d0b40 70%, var(--dark)); }
-.end-copy { position: relative; z-index: 1; padding: 24px; }
-.end p { margin: 22px auto 0; font: italic 19px var(--serif); color: #f0d2c8; }
-.footer { padding: 7vh 20px 9vh; text-align: center; color: #b8aa9d; font-size: 12px; }
-
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-.reveal.shown { opacity: 1; transform: translateY(0); }
-.line { display: block; overflow: hidden; }
-.line span { display: inline-block; transform: translateY(110%); transition: transform .85s ease; }
-.line.shown span { transform: translateY(0); }
-
-@keyframes settle { from { transform: scale(1.12); } to { transform: scale(1.04); } }
-@keyframes arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-
-@media (max-width: 760px) {
-  .hero { min-height: 580px; }
-  .hero h1 { font-size: clamp(3.8rem, 15vw, 6rem); }
-  .words { min-height: 62svh; padding: 11vh 8vw; }
-  .scene { height: 90svh; min-height: 560px; }
-  .scene-copy { bottom: 11%; }
-  .story, .story.reverse { grid-template-columns: 1fr; gap: 28px; padding: 11vh 8vw; }
-  .story.reverse .story-photo, .story.reverse .story-copy { order: initial; }
-  .story-photo { height: 65svh; min-height: 390px; }
-  .story-copy h2 { font-size: clamp(3rem, 11vw, 4.8rem); }
-  .photo-grid { grid-template-columns: 1fr; gap: 7vh; }
-  .photo-item, .photo-item:nth-child(2), .photo-item:nth-child(3), .photo-item:nth-child(4), .photo-item:nth-child(5) { grid-column: 1; margin: 0; }
-  .photo-item:nth-child(even) { width: 88%; margin-left: auto; }
-  .photo-item .photo-box { height: 65svh; max-height: 620px; }
-  .photo-row figure { width: 68vw; height: 86vw; max-height: 420px; }
-  .letter { padding: 11vh 8vw; }
-  .letter p { font-size: 16px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-  .reveal { opacity: 1; transform: none; }
-  .line span { transform: none; }
-  .story-photo { clip-path: none; }
-  .story-photo img, .photo-item img, .scene-photo img { transform: none; }
-}
+:root{--ink:#101b1a;--cream:#f4eee4;--soft:#e9e0d4;--accent:#e6b8a8;--serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--ink);scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.65 var(--sans);overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::selection{background:var(--accent);color:var(--ink)}
+main{width:100%;overflow:clip}
+.opening{height:190vh;height:190dvh;position:relative}
+.opening-stage{height:100vh;height:100dvh;position:sticky;top:0;overflow:hidden;background:#17211f}
+.opening-photo,.scene-photo{position:absolute;inset:0;overflow:hidden}
+.opening-photo img{object-position:center 42%;transform:scale(1.08);will-change:transform}
+.shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,16,15,.75),rgba(8,16,15,.12) 60%,rgba(8,16,15,.28));pointer-events:none}
+.center-copy{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;will-change:transform,opacity}
+.center-copy h1,.center-copy h2{max-width:12ch;margin:0;font:400 clamp(3.5rem,10vw,9rem)/.94 var(--serif);letter-spacing:-.065em;text-wrap:balance;text-shadow:0 3px 30px #0005}
+.center-copy h1 em,.center-copy h2 em{color:var(--accent);font-weight:400}
+.center-copy p{max-width:580px;margin:24px auto 0;color:#fff0e7;font-size:clamp(14px,1.5vw,18px);line-height:1.8;text-shadow:0 2px 16px #0008}
+.scroll-note{position:absolute;z-index:3;bottom:28px;left:50%;display:flex;align-items:center;gap:12px;transform:translateX(-50%);color:#fff;font-size:11px;letter-spacing:.12em}
+.scroll-note:after{content:"";width:1px;height:34px;background:var(--accent)}
+.scene{height:125vh;height:125dvh;position:relative}
+.scene-stage{height:100vh;height:100dvh;position:sticky;top:0;overflow:hidden;background:#17211f}
+.scene-photo img{transform:scale(1.12);transition:transform 1.5s ease;will-change:transform}
+.scene-copy{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center}
+.scene-copy h2{max-width:13ch;margin:0;font:400 clamp(3.2rem,8vw,7.2rem)/.96 var(--serif);letter-spacing:-.06em;text-shadow:0 3px 30px #0007}
+.scene-copy h2 em{color:var(--accent);font-weight:400}
+.scene-copy p{max-width:560px;margin:23px auto 0;color:#fff0e7;font-size:clamp(14px,1.4vw,17px);line-height:1.8;text-shadow:0 2px 15px #0008}
+.scene.is-active .scene-photo img{transform:scale(1.02)}
+.scene-copy>*{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.scene.is-active .scene-copy>*{opacity:1;transform:translateY(0)}
+.scene.is-active .scene-copy p{transition-delay:.12s}
+.last{height:125vh;height:125dvh}
+.last .scene-copy h2{font-size:clamp(3.8rem,10vw,8.5rem)}
+.end-note{padding:45px 20px 60px;text-align:center;color:#d9cfc3;font:italic 18px var(--serif)}
+@media(max-width:700px){.opening{height:160vh;height:160dvh}.scene{height:110vh;height:110dvh}.center-copy h1{font-size:clamp(3.4rem,15vw,6rem)}.scene-copy h2{font-size:clamp(3rem,12vw,5rem)}.scene-copy p{max-width:330px}.scroll-note{bottom:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.opening-photo img,.scene-photo img{transform:none!important;transition:none}.scene-copy>*{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 <main>
-  <section class="hero">
-    <div class="hero-photo"><img src="assets/together.webp" alt="A photo of us together"></div>
-    <div class="hero-copy">
-      <h1>Hi, my bebe <span>Carmela!</span></h1>
-      <p>Almost four months of talking. Two months together. ♡</p>
-    </div>
-  </section>
-
-  <section class="words">
-    <div class="words-inner reveal">
-      <h2>It has been almost four months since we first talked.</h2>
-      <p>And it has been about two months since you became my girlfriend. I still feel lucky when I say that.</p>
-    </div>
-  </section>
-
-  <section class="scene">
-    <div class="scene-photo"><img src="assets/bench.webp" alt="Carmela smiling on a bench"></div>
-    <div class="scene-copy reveal">
-      <h2>I still remember<br>seeing you at camp.</h2>
-      <p>Leafcamp 2.0</p>
-    </div>
-  </section>
-
-  <section class="story">
-    <div class="story-copy reveal">
-      <h2>You were the <em>coolest girl</em> on campus.</h2>
-      <p>I thought you were pretty then. I still think you are the prettiest girl I have ever seen.</p>
-    </div>
-    <div class="story-photo"><img src="assets/playful.webp" alt="Carmela making a playful face"></div>
-  </section>
-
-  <section class="words">
-    <div class="words-inner reveal">
-      <h2>Now I get to call you my girlfriend.</h2>
-      <p>And my best friend, too. I like that I can talk to you, laugh with you, and be myself around you.</p>
-    </div>
-  </section>
-
-  <section class="scene">
-    <div class="scene-photo"><img src="assets/together.webp" alt="A photo of us together"></div>
-    <div class="scene-copy reveal">
-      <h2>My pretty girl.<br><em>My best friend.</em></h2>
-    </div>
-  </section>
-
-  <section class="story reverse">
-    <div class="story-photo"><img src="assets/bench.webp" alt="Carmela smiling"></div>
-    <div class="story-copy reveal">
-      <h2>I love our <em>simple days.</em></h2>
-      <p>Our Sundays, beach walks, random talks, and laughs. I hope we get to make many more memories like these.</p>
-    </div>
-  </section>
-
-  <section class="story">
-    <div class="story-copy reveal">
-      <h2>I am glad I <em>asked you.</em></h2>
-      <p>I still remember that late night by the beach on August 19. I was nervous when I asked if I could court you. I am glad I found the courage to ask.</p>
-    </div>
-    <div class="story-photo"><img src="assets/together.webp" alt="The two of us together"></div>
-  </section>
-
-  <section class="photo-page">
-    <h2>My favorite girl.<br>In every photo.</h2>
-    <div class="photo-grid">
-      <figure class="photo-item"><div class="photo-box"><img loading="lazy" src="assets/bench.webp" alt="Carmela smiling"></div><figcaption>My prettiest bebe.</figcaption></figure>
-      <figure class="photo-item"><div class="photo-box"><img loading="lazy" src="assets/together.webp" alt="Us together"></div><figcaption>My favorite person.</figcaption></figure>
-      <figure class="photo-item"><div class="photo-box"><img loading="lazy" src="assets/playful.webp" alt="Carmela being playful"></div><figcaption>Your funny little faces.</figcaption></figure>
-      <figure class="photo-item"><div class="photo-box"><img loading="lazy" src="assets/together.webp" alt="A memory together"></div><figcaption>My girl and my best friend.</figcaption></figure>
-      <figure class="photo-item"><div class="photo-box"><img loading="lazy" src="assets/bench.webp" alt="Carmela on the bench"></div><figcaption>The coolest girl on campus.</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="photo-row" aria-label="More photos of us">
-    <div class="photo-row-inner">
-      <figure><img loading="lazy" src="assets/together.webp" alt="Us together"></figure>
-      <figure><img loading="lazy" src="assets/bench.webp" alt="Carmela smiling"></figure>
-      <figure><img loading="lazy" src="assets/playful.webp" alt="Carmela being playful"></figure>
-      <figure><img loading="lazy" src="assets/together.webp" alt="A photo together"></figure>
-    </div>
-  </section>
-
-  <section class="words">
-    <div class="words-inner reveal">
-      <h2>I am thankful to have you.</h2>
-      <p>Thank you for being by my side. I want you to know that I will do my best to be there for you, too.</p>
-    </div>
-  </section>
-
-  <section class="letter">
-    <div class="letter-inner reveal">
-      <h2>Hi, my bebe Carmela!</h2>
-      <p>Happy second monthsary, my pretty girl. ♡</p>
-      <p>It has been almost four months since we first started talking, and about two months since we became a couple. I am so happy that I get to call you my girlfriend.</p>
-      <p>You are the prettiest girl I have ever seen. You are also the coolest girl on campus. But you are more than that to me. You are my best friend. I love that I can laugh with you, talk to you, and be myself around you.</p>
-      <p>Thank you for being here and for staying by my side. I want to be there for you, too. I want to listen to you, support you, and make you feel loved.</p>
-      <p>I am very thankful to have a girl like you. I look forward to more Sundays, beach walks, food trips, random talks, and more months together.</p>
-      <p class="sign">Your boy, John Rish ♡</p>
-    </div>
-  </section>
-
-  <section class="end">
-    <img src="assets/together.webp" alt="A favorite photo of us together">
-    <div class="end-copy reveal">
-      <h2>My girl.<br><em>My best friend.</em></h2>
-      <p>Happy second monthsary, Carmela. I love you. ♡</p>
-    </div>
-  </section>
+<section class="opening" aria-label="A message for Carmela">
+<div class="opening-stage">
+<div class="opening-photo"><img src="assets/20261118_191557.jpg" alt="A photo of Carmela and John Rish"></div>
+<div class="shade"></div>
+<div class="center-copy" id="openingCopy"><h1>Hi, my bebe<br><em>Carmela!</em></h1><p>Almost four months since we first talked. And two months of calling you my girlfriend.</p></div>
+<div class="scroll-note">SCROLL A LITTLE</div>
+</div>
+</section>
+<section class="scene" aria-label="Hi, my bebe Carmela!">
+<div class="scene-stage">
+<div class="scene-photo"><img loading="lazy" src="assets/20261118_191657.jpg" alt="A memory with Carmela"></div>
+<div class="shade"></div>
+<div class="scene-copy"><h2>Hi, my bebe<br><em>Carmela!</em></h2><p>Almost four months since we first talked. And two months of calling you my girlfriend.</p></div>
+</div>
+</section><section class="scene" aria-label="My prettiest girl in every way.">
+<div class="scene-stage">
+<div class="scene-photo"><img loading="lazy" src="assets/20261122_155105.jpg" alt="A memory with Carmela"></div>
+<div class="shade"></div>
+<div class="scene-copy"><h2>My prettiest girl<br><em>in every way.</em></h2><p>I still think you are the prettiest girl I have ever seen.</p></div>
+</div>
+</section><section class="scene" aria-label="The coolest girl on campus.">
+<div class="scene-stage">
+<div class="scene-photo"><img loading="lazy" src="assets/20261213_205623.jpg" alt="A memory with Carmela"></div>
+<div class="shade"></div>
+<div class="scene-copy"><h2>The coolest girl<br><em>on campus.</em></h2><p>I noticed you then. I still admire you now.</p></div>
+</div>
+</section><section class="scene" aria-label="My girlfriend and my bestfriend.">
+<div class="scene-stage">
+<div class="scene-photo"><img loading="lazy" src="assets/DecoPic_20261127_205652.jpg" alt="A memory with Carmela"></div>
+<div class="shade"></div>
+<div class="scene-copy"><h2>My girlfriend<br><em>and my bestfriend.</em></h2><p>I love that I can laugh with you and talk about anything.</p></div>
+</div>
+</section><section class="scene" aria-label="A little more of our story.">
+<div class="scene-stage">
+<div class="scene-photo"><img loading="lazy" src="assets/IMG_20261004_092617.jpg" alt="A memory with Carmela"></div>
+<div class="shade"></div>
+<div class="scene-copy"><h2>A little more<br><em>of our story.</em></h2><p>From our first conversations to all the little moments after.</p></div>
+</div>
+</section><section class="scene" aria-label="August 19. I still remember.">
+<div class="scene-stage">
+<div class="scene-photo"><img loading="lazy" src="assets/Messenger_creation_2E232794-25DE-4C22-B8EF-0CE2463061CC.jpeg" alt="A memory with Carmela"></div>
+<div class="shade"></div>
+<div class="scene-copy"><h2>August 19.<br><em>I still remember.</em></h2><p>I was nervous when I asked if I could court you. I am glad I did.</p></div>
+</div>
+</section><section class="scene" aria-label="Sundays, beach walks, and little talks.">
+<div class="scene-stage">
+<div class="scene-photo"><img loading="lazy" src="assets/Messenger_creation_5447E956-733D-4D05-B144-00D79E87B100.jpeg" alt="A memory with Carmela"></div>
+<div class="shade"></div>
+<div class="scene-copy"><h2>Sundays, beach walks,<br><em>and little talks.</em></h2><p>These simple days with you mean a lot to me.</p></div>
+</div>
+</section><section class="scene" aria-label="Thank you for staying close.">
+<div class="scene-stage">
+<div class="scene-photo"><img loading="lazy" src="assets/Messenger_creation_CFFC8525-AD05-49C0-8373-DD09EB8430CC.jpeg" alt="A memory with Carmela"></div>
+<div class="shade"></div>
+<div class="scene-copy"><h2>Thank you<br><em>for staying close.</em></h2><p>I want to be there for you, just as you are there for me.</p></div>
+</div>
+</section><section class="scene" aria-label="I am so lucky to have you.">
+<div class="scene-stage">
+<div class="scene-photo"><img loading="lazy" src="assets/Messenger_creation_ED00120A-93C6-44A5-A1E6-740003D2E669.jpeg" alt="A memory with Carmela"></div>
+<div class="shade"></div>
+<div class="scene-copy"><h2>I am so lucky<br><em>to have you.</em></h2><p>You make ordinary days feel a little brighter.</p></div>
+</div>
+</section><section class="scene" aria-label="More memories with you, bebe.">
+<div class="scene-stage">
+<div class="scene-photo"><img loading="lazy" src="assets/d392cd2e2a0145d52a2ececcbf99560e.png" alt="A memory with Carmela"></div>
+<div class="shade"></div>
+<div class="scene-copy"><h2>More memories<br><em>with you, bebe.</em></h2><p>I hope we get to make many more together.</p></div>
+</div>
+</section><section class="scene last" aria-label="Happy second monthsary, Carmela.">
+<div class="scene-stage">
+<div class="scene-photo"><img loading="lazy" src="assets/undefined" alt="A memory with Carmela"></div>
+<div class="shade"></div>
+<div class="scene-copy"><h2>Happy second<br><em>monthsary, Carmela.</em></h2><p>I love you. Your boy, John Rish. ♡</p></div>
+</div>
+</section>
 </main>
-<footer class="footer">Made for Carmela, with love. — John Rish</footer>
+<footer class="end-note">Made for you, bebe. ♡</footer>
 <script>
-(() => {
-  const items = document.querySelectorAll('.reveal, .story-photo, .scene-photo, .photo-item, .line');
-  if (!('IntersectionObserver' in window)) {
-    items.forEach(item => item.classList.add('shown'));
-    return;
-  }
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('shown');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.16, rootMargin: '0px 0px -4% 0px' });
-  items.forEach(item => observer.observe(item));
+(()=>{
+const opening=document.querySelector('.opening');
+const openingPhoto=document.querySelector('.opening-photo img');
+const openingCopy=document.getElementById('openingCopy');
+const scenes=[...document.querySelectorAll('.scene')];
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+let raf=0;
+const clamp=n=>Math.max(0,Math.min(1,n));
+function paint(){
+ raf=0;
+ if(!reduce.matches){
+  const rect=opening.getBoundingClientRect();
+  const progress=clamp(-rect.top/Math.max(1,opening.offsetHeight-innerHeight));
+  openingPhoto.style.transform='scale('+(1.08+progress*.25)+') translateY('+(progress*-3)+'%)';
+  openingCopy.style.transform='translateY('+(progress*-95)+'px) scale('+(1-progress*.08)+')';
+  openingCopy.style.opacity=String(1-clamp((progress-.28)/.48));
+ }
+}
+function schedule(){if(!raf)raf=requestAnimationFrame(paint)}
+if('IntersectionObserver'in window){
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('is-active');observer.unobserve(entry.target)}
+  })
+ },{threshold:.28});
+ scenes.forEach(scene=>observer.observe(scene));
+}else scenes.forEach(scene=>scene.classList.add('is-active'));
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule,{passive:true});
+reduce.addEventListener?.('change',schedule);
+schedule();
 })();
 </script>
 </body>
