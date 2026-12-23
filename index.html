@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171411">
+<meta name="description" content="Two months of little moments, made for Chang.">
+<title>Two Months, Chang ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#171411;--paper:#f0e8dc;--muted:#c5b8aa;--rose:#d8aa9e;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--night)}body{margin:0;background:var(--night);color:var(--paper);font-family:var(--sans);overflow-x:hidden}img{display:block;width:100%;height:100%;object-fit:cover}::selection{background:var(--rose);color:var(--night)}
+.progress{position:fixed;z-index:50;inset:0 0 auto;height:2px;background:#ffffff20}.progress span{display:block;width:0;height:100%;background:var(--rose)}
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.075;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.065em}
+.hero{height:100svh;min-height:640px;position:relative;display:grid;place-items:center;overflow:hidden}
+.hero-media{position:absolute;inset:-5%;transform:scale(1.12);animation:heroIn 2s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-media img{object-position:center 38%;filter:brightness(.54) saturate(.8)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#09080630 0%,#09080625 35%,var(--night) 100%)}
+.hero-copy{position:relative;z-index:2;text-align:center;padding:24px;animation:rise 1.3s .2s both}
+.hero h1{font:400 clamp(4.4rem,13vw,10rem)/.86 var(--serif);letter-spacing:-.09em;margin:0}
+.hero h1 em{display:block;color:#e4c1b5;font-weight:400}
+.hero-copy p{font-size:10px;letter-spacing:.24em;margin:30px 0 0;color:#f1e4d8}
+.scroll{position:absolute;z-index:3;bottom:30px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.22em;white-space:nowrap;color:#e4d7ca}
+.scroll:after{content:"";display:block;width:1px;height:42px;background:var(--rose);margin:14px auto 0;animation:line 1.8s infinite}
+section{position:relative}
+.interlude{min-height:75svh;padding:14vh 8vw;display:grid;place-items:center;text-align:center}
+.interlude h2{font:400 clamp(3rem,8vw,7.3rem)/.98 var(--serif);letter-spacing:-.075em;margin:0}
+.interlude h2 em,.copy h2 em,.end h2 em{color:var(--rose);font-weight:400}
+.interlude p,.copy p{max-width:420px;color:var(--muted);font-size:13px;line-height:1.95;margin:24px auto 0}
+.full-bleed{height:112svh;min-height:620px;overflow:hidden;display:grid;place-items:center}
+.full-bleed .backdrop{position:absolute;inset:-7%;transform:scale(1.12);will-change:transform}
+.full-bleed .backdrop img{filter:brightness(.53) saturate(.82)}
+.full-bleed:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--night),transparent 22%,transparent 72%,var(--night))}
+.full-bleed .copy{position:relative;z-index:2;text-align:center;padding:24px;max-width:950px}
+.full-bleed h2{font:400 clamp(3.4rem,9vw,8rem)/.94 var(--serif);letter-spacing:-.075em;margin:0;text-shadow:0 4px 35px #0008}
+.full-bleed .copy p{font-size:10px;letter-spacing:.2em;color:#ead4c8}
+.split{max-width:1320px;margin:auto;padding:14vh 7vw;min-height:100svh;display:grid;grid-template-columns:.9fr 1.1fr;gap:8vw;align-items:center}
+.split.flip{grid-template-columns:1.1fr .9fr}.split.flip .frame{order:0}.split.flip .copy{order:1}
+.frame{height:min(78vh,800px);overflow:hidden;clip-path:inset(8% 8%);transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1);background:#29231f}
+.frame img{transform:scale(1.16);transition:transform 1.6s cubic-bezier(.2,.7,.2,1);filter:saturate(.84)}
+.frame.in{clip-path:inset(0)}.frame.in img{transform:scale(1)}
+.copy .small{display:block;color:#b9a99b;font-size:9px;letter-spacing:.18em;margin-bottom:20px}
+.copy h2{font:400 clamp(2.8rem,6vw,6rem)/.98 var(--serif);letter-spacing:-.07em;margin:0}
+.copy p{margin:24px 0 0}
+.gallery{padding:14vh 6vw 18vh;max-width:1500px;margin:auto}
+.gallery-head{text-align:center;margin-bottom:9vh}
+.gallery-head h2{font:400 clamp(3rem,8vw,7rem)/.95 var(--serif);letter-spacing:-.075em;margin:0}
+.gallery-head p{font-size:12px;color:var(--muted);margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:9vh 3vw;align-items:start}
+.card{grid-column:span 5;margin:0;opacity:0;transform:translateY(55px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.card:nth-child(3n+2){grid-column:8/span 5;margin-top:17vh}.card:nth-child(3n){grid-column:2/span 5}
+.card.visible{opacity:1;transform:translateY(0)}
+.card .photo{height:min(72vh,740px);overflow:hidden;background:#28231f}.card:nth-child(3n) .photo{height:min(60vh,620px)}
+.card img{transform:scale(1.13);transition:transform 1.5s cubic-bezier(.2,.7,.2,1);filter:saturate(.83)}.card.visible img{transform:scale(1)}
+.card figcaption{font:italic 17px var(--serif);color:#d9c3b7;margin-top:16px}
+.ribbon{padding:10vh 0 16vh;overflow:hidden}.ribbon h2{text-align:center;font:400 clamp(3rem,7vw,6rem)/1 var(--serif);letter-spacing:-.07em;margin:0 20px 7vh}
+.track{display:flex;gap:22px;width:max-content;padding:0 20px;animation:drift 52s linear infinite}.track figure{width:clamp(220px,27vw,380px);height:clamp(290px,36vw,500px);padding:10px 10px 36px;background:#eee7dc;box-shadow:0 15px 45px #0006;transform:rotate(-2deg)}
+.track figure:nth-child(even){transform:rotate(2deg) translateY(22px)}.track img{filter:saturate(.82)}.track:hover{animation-play-state:paused}
+.letter{min-height:100svh;padding:15vh 9vw;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#49362f 0%,var(--night) 68%)}
+.letter-inner{max-width:760px;width:100%;padding:8vh 0;border-block:1px solid #ffffff28}
+.letter h2{font:400 clamp(3.2rem,7vw,6.3rem)/.98 var(--serif);letter-spacing:-.07em;margin:0 0 34px}
+.letter p{font:400 clamp(1rem,2vw,1.2rem)/1.95 var(--serif);color:#dfd0c3;max-width:660px}
+.letter .sign{font-style:italic;color:var(--rose);margin-top:38px}
+.end{height:110svh;min-height:650px;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden}
+.end>img{position:absolute;inset:0;filter:brightness(.42) saturate(.82);transform:scale(1.08)}
+.end:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--night),transparent 25%,#100c0b55 70%,var(--night))}
+.end-copy{position:relative;z-index:2;padding:24px}.end h2{font:400 clamp(3.7rem,10vw,9rem)/.9 var(--serif);letter-spacing:-.08em;margin:0}
+.end p{font:italic 18px var(--serif);color:#edcabe;margin-top:28px}
+.footer{text-align:center;padding:8vh 20px 10vh;color:#a99c90;font-size:9px;letter-spacing:.18em}
+.reveal{opacity:0;transform:translateY(42px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes heroIn{to{transform:scale(1)}}@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}@keyframes line{0%,100%{transform:scaleY(.5);opacity:.5;transform-origin:top}50%{transform:scaleY(1);opacity:1;transform-origin:top}}@keyframes drift{to{transform:translateX(-50%)}}
+@media(max-width:760px){
+ .hero{min-height:600px}.interlude{min-height:66svh;padding:12vh 8vw}.full-bleed{height:94svh;min-height:580px}
+ .split,.split.flip{grid-template-columns:1fr;gap:30px;padding:12vh 8vw}.split.flip .frame,.split.flip .copy{order:initial}
+ .frame{height:66svh;min-height:420px}.copy h2{font-size:clamp(3rem,12vw,5rem)}
+ .grid{grid-template-columns:1fr;gap:8vh}.card,.card:nth-child(3n+2),.card:nth-child(3n){grid-column:1;margin:0}.card:nth-child(even){width:88%;margin-left:auto}
+ .card .photo,.card:nth-child(3n) .photo{height:66svh;max-height:670px}.track figure{width:65vw;height:86vw;max-height:440px}
+ .letter{padding:13vh 8vw}.end{height:90svh;min-height:580px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal,.card{opacity:1;transform:none}.frame{clip-path:none}.frame img,.hero-media,.backdrop,.end>img{transform:none}.track{animation:none}}
+</style>
+</head>
+<body>
+<div class="progress"><span id="progress"></span></div><div class="grain"></div>
+<main>
+<section class="hero"><div class="hero-media"><img data-photo="together" src="assets/together.webp" alt="A photo of us together"></div><div class="hero-copy"><h1>Two months,<em>Chang.</em></h1><p>A little page, just for you ♡</p></div><div class="scroll">SCROLL SLOWLY PO</div></section>
+<section class="interlude"><div class="reveal"><h2>Two months in.<br><em>Still my favorite plot twist.</em></h2><p>Funny how one camp, a few conversations, and a little courage could turn into something this special.</p></div></section>
+<section class="full-bleed"><div class="backdrop parallax"><img data-photo="bench" src="assets/bench.webp" alt="Chang smiling on a bench"></div><div class="copy reveal"><h2>It started with<br>a simple hello.</h2><p>LEAFCAMP 2.0 · THREE DAYS</p></div></section>
+<section class="split"><div class="copy reveal"><span class="small">A LITTLE ADMIRATION</span><h2>I noticed you<br>before you<br><em>even knew.</em></h2><p>I wasn't looking for anything. I just remember seeing you there, and somehow, you stayed on my mind long after camp ended.</p></div><div class="frame"><img data-photo="playful" src="assets/playful.webp" alt="Chang making a playful face"></div></section>
+<section class="interlude"><div class="reveal"><h2>Then came the<br><em>little things.</em></h2><p>Getting closer. Talking longer. Finding reasons to spend just a little more time together.</p></div></section>
+<section class="full-bleed"><div class="backdrop parallax"><img data-photo="together" src="assets/together.webp" alt="A selfie of us together"></div><div class="copy reveal"><h2>Somewhere along<br>the way, it felt easy.</h2><p>NO BIG PLAN. JUST US.</p></div></section>
+<section class="split flip"><div class="frame"><img data-photo="bench" src="assets/bench.webp" alt="Chang smiling"></div><div class="copy reveal"><span class="small">SUNDAYS & BEACH WALKS</span><h2>Church days.<br>Beach walks.<br><em>Long talks.</em></h2><p>Nothing extravagant. Just the kind of moments I find myself remembering when the day gets quiet.</p></div></section>
+<section class="split"><div class="copy reveal"><span class="small">AUGUST 19</span><h2>The night I<br>finally <em>asked.</em></h2><p>A late night by the beach. A little nervousness. One honest question about whether I could start courting you. I'm still glad I found the courage.</p></div><div class="frame"><img data-photo="together" src="assets/together.webp" alt="The two of us together"></div></section>
+<section class="gallery"><div class="gallery-head reveal"><h2>Little moments.<br>Big place in my heart.</h2><p>And yes, I will probably keep taking pictures with you.</p></div><div class="grid">
+<figure class="card"><div class="photo"><img loading="lazy" data-photo="bench" src="assets/bench.webp" alt="Chang smiling"></div><figcaption>That smile of yours.</figcaption></figure>
+<figure class="card"><div class="photo"><img loading="lazy" data-photo="together" src="assets/together.webp" alt="Us together"></div><figcaption>My favorite kind of company.</figcaption></figure>
+<figure class="card"><div class="photo"><img loading="lazy" data-photo="playful" src="assets/playful.webp" alt="Chang being playful"></div><figcaption>Your silly little moments.</figcaption></figure>
+<figure class="card"><div class="photo"><img loading="lazy" data-photo="together" src="assets/together.webp" alt="A memory together"></div><figcaption>One for the memories.</figcaption></figure>
+<figure class="card"><div class="photo"><img loading="lazy" data-photo="bench" src="assets/bench.webp" alt="Chang on the bench"></div><figcaption>Just being you.</figcaption></figure>
+<figure class="card"><div class="photo"><img loading="lazy" data-photo="playful" src="assets/playful.webp" alt="A playful selfie"></div><figcaption>Still makes me smile.</figcaption></figure>
+</div></section>
+<section class="ribbon"><h2 class="reveal">If I could, I'd keep every frame.</h2><div class="track">
+<figure><img data-photo="together" src="assets/together.webp" alt="Us together"></figure><figure><img data-photo="bench" src="assets/bench.webp" alt="Chang smiling"></figure><figure><img data-photo="playful" src="assets/playful.webp" alt="Chang being playful"></figure><figure><img data-photo="bench" src="assets/bench.webp" alt="Chang smiling"></figure><figure><img data-photo="together" src="assets/together.webp" alt="Us together"></figure><figure><img data-photo="playful" src="assets/playful.webp" alt="Chang being playful"></figure><figure><img data-photo="together" src="assets/together.webp" alt="Us together"></figure><figure><img data-photo="bench" src="assets/bench.webp" alt="Chang smiling"></figure><figure><img data-photo="playful" src="assets/playful.webp" alt="Chang being playful"></figure>
+</div></section>
+<section class="interlude"><div class="reveal"><h2>Two months isn't<br>a lifetime.</h2><p>But it's enough time to make me grateful that our paths crossed. And enough reason to keep choosing patience, honesty, and consistency.</p></div></section>
+<section class="letter"><div class="letter-inner reveal"><h2>Dear Chang,</h2><p>Happy second monthsary, love. ♡</p><p>Thank you for the laughs, the talks, the little moments, and for letting me be part of your days. I know we're still learning about each other, and I don't want to rush any of it.</p><p>I hope I keep giving you reasons to feel safe, appreciated, and cared for. Not just through words on a page, but in the ordinary days too.</p><p>Here's to more Sundays, more late-night conversations, more food to share, more memories, and all the little things still waiting for us.</p><p class="sign">Always glad it's you. — John Rish</p></div></section>
+<section class="end"><img data-photo="together" src="assets/together.webp" alt="A favorite photo of us together"><div class="end-copy reveal"><h2>More moments<br><em>with you.</em></h2><p>Happy 2nd monthsary, Chang. ♡</p></div></section>
+</main><footer class="footer">MADE WITH LOVE, JUST FOR YOU · 24 DECEMBER</footer>
+<script>
+(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const bar=document.getElementById('progress');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');if(e.target.classList.contains('frame'))e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.13,rootMargin:'0px 0px -4% 0px'});document.querySelectorAll('.reveal,.frame,.card').forEach(el=>io.observe(el));if(!reduce){let busy=false;const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?scrollY/max*100:0)+'%';document.querySelectorAll('.parallax').forEach(el=>{const r=el.parentElement.getBoundingClientRect();el.style.transform=`translate3d(0,${(r.top-innerHeight/2)*-.075}px,0) scale(1.12)`});busy=false};addEventListener('scroll',()=>{if(!busy){requestAnimationFrame(update);busy=true}},{passive:true});addEventListener('resize',update,{passive:true});update()}else bar.style.width='100%';})();
+</script>
+</body></html>
