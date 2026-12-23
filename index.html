@@ -1,76 +1,382 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11100f"><meta name="description" content="Almost four months of talking, two months together, and one very pretty girl named Carmela.">
-<title>Hi, My Bebe Carmela! ♡</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191614">
+<meta name="description" content="A small second-monthsary page for Carmela, made by John Rish.">
+<title>Hi, My Bebe Carmela!</title>
 <style>
-:root{--ink:#11100f;--paper:#eee9e1;--muted:#b9afa3;--rose:#d7a99c;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
-*{box-sizing:border-box}html{background:var(--ink);scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);overflow-x:hidden}img{display:block;width:100%;height:100%;object-fit:cover}figure{margin:0}::selection{background:var(--rose);color:var(--ink)}
-.progress{position:fixed;inset:0 0 auto;z-index:100;height:2px;background:#ffffff20}.progress i{display:block;width:0;height:100%;background:var(--rose)}
-.side-line{position:fixed;z-index:60;left:26px;top:50%;height:clamp(100px,22vh,190px);width:1px;background:#ffffff35;transform:translateY(-50%)}.side-line i{display:block;width:1px;height:0;background:var(--rose)}
-.side-count{position:fixed;z-index:60;left:18px;top:calc(50% + 110px);font-size:9px;letter-spacing:.14em;color:#d5c7b9;writing-mode:vertical-rl}
-.grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
-.hero{height:100svh;min-height:640px;position:relative;overflow:hidden;display:grid;place-items:center}.hero-media{position:absolute;inset:-5%;transform:scale(1.13);will-change:transform}.hero-media img{object-position:center 38%;filter:brightness(.48) saturate(.78)}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#08070635 0%,#08070618 42%,var(--ink) 100%)}
-.hero-copy{position:relative;z-index:2;text-align:center;padding:24px;animation:heroWords 1.5s .2s both}.hero h1{font:400 clamp(4.3rem,13vw,10.5rem)/.84 var(--serif);letter-spacing:-.09em;margin:0}.hero h1 em{display:block;color:#e4c2b6;font-weight:400}.hero-copy p{font-size:10px;letter-spacing:.22em;margin:30px 0 0;color:#f0e4d9}
-.scroll-cue{position:absolute;z-index:3;bottom:32px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.2em;white-space:nowrap;color:#e6d9cd}.scroll-cue:after{content:"";display:block;width:70px;height:1px;background:#ffffff55;margin:14px auto 0;transform-origin:left;animation:linePulse 2s ease-in-out infinite}
-section{position:relative}.pause{min-height:76svh;padding:14vh 8vw;display:grid;place-items:center;text-align:center}.pause h2{font:400 clamp(3rem,8vw,7.5rem)/.96 var(--serif);letter-spacing:-.075em;margin:0}.pause h2 em,.scene-copy em,.chapter-copy em,.ending em{color:var(--rose);font-weight:400}.pause p,.chapter-copy p{max-width:420px;color:var(--muted);font-size:13px;line-height:1.95;margin:24px auto 0}
-.scene{height:125svh;min-height:720px;position:relative;overflow:hidden}.scene-sticky{position:sticky;top:0;height:100svh;min-height:620px;display:grid;place-items:center;overflow:hidden}.scene-image{position:absolute;inset:-7%;will-change:transform;clip-path:inset(0);transform:scale(1.08)}.scene-image img{filter:brightness(.48) saturate(.78)}.scene-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink),transparent 25%,transparent 72%,var(--ink))}.scene-copy{position:relative;z-index:2;text-align:center;padding:24px;max-width:1000px}.scene-copy h2{font:400 clamp(3.5rem,9vw,8.5rem)/.92 var(--serif);letter-spacing:-.075em;margin:0;text-shadow:0 5px 35px #0008}.scene-copy p{font-size:10px;letter-spacing:.2em;color:#e8d5ca;margin-top:24px}
-.chapter{max-width:1440px;margin:auto;min-height:100svh;padding:14vh 8vw;display:grid;grid-template-columns:.85fr 1.15fr;gap:8vw;align-items:center}.chapter.reverse{grid-template-columns:1.15fr .85fr}.chapter.reverse .chapter-image{order:0}.chapter.reverse .chapter-copy{order:1}
-.chapter-image{height:min(82vh,850px);min-height:480px;overflow:hidden;position:relative;clip-path:inset(12% 9%);transition:clip-path 1.3s cubic-bezier(.16,1,.3,1)}.chapter-image img{transform:scale(1.2);transition:transform 1.8s cubic-bezier(.16,1,.3,1);filter:saturate(.82)}.chapter-image.in{clip-path:inset(0)}.chapter-image.in img{transform:scale(1)}
-.chapter-copy .date{display:block;font-size:9px;letter-spacing:.2em;color:#b9a99c;margin-bottom:22px}.chapter-copy h2{font:400 clamp(3rem,6.5vw,6.6rem)/.94 var(--serif);letter-spacing:-.075em;margin:0}.chapter-copy p{margin:25px 0 0}
-.wordline{display:block;overflow:hidden}.wordline span{display:block;transform:translateY(115%);transition:transform 1.15s cubic-bezier(.16,1,.3,1)}.wordline.in span{transform:translateY(0)}
-.gallery{padding:14vh 6vw 18vh;max-width:1600px;margin:auto}.gallery-head{text-align:center;margin-bottom:9vh}.gallery-head h2{font:400 clamp(3rem,8vw,7rem)/.95 var(--serif);letter-spacing:-.075em;margin:0}.gallery-head p{font-size:12px;color:var(--muted);margin-top:18px}
-.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:11vh 3vw;align-items:start}.memory{grid-column:span 5;opacity:0;transform:translateY(55px);transition:opacity 1s ease,transform 1.15s cubic-bezier(.16,1,.3,1)}.memory:nth-child(3n+2){grid-column:8/span 5;margin-top:18vh}.memory:nth-child(3n){grid-column:2/span 5}.memory.in{opacity:1;transform:translateY(0)}.memory .photo{height:min(78vh,780px);overflow:hidden;position:relative;background:#24211e}.memory .photo img{transform:scale(1.14);filter:saturate(.78);transition:transform 1.8s cubic-bezier(.16,1,.3,1),filter 1.3s}.memory.in img{transform:scale(1);filter:saturate(1)}.memory figcaption{font:italic 17px var(--serif);color:#d8c5b8;margin-top:16px}
-.horizontal{height:220svh;position:relative}.horizontal-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}.horizontal-track{display:flex;gap:2.2vw;padding:0 8vw;will-change:transform}.horizontal-card{width:min(62vw,780px);height:72svh;flex:none;position:relative;overflow:hidden}.horizontal-card:nth-child(even){height:56svh;margin-top:10vh}.horizontal-card img{filter:saturate(.82);transform:scale(1.06)}.horizontal-card span{position:absolute;left:22px;bottom:20px;font:italic 20px var(--serif);text-shadow:0 2px 20px #000}
-.stack-section{padding:15vh 7vw 20vh;max-width:1100px;margin:auto}.stack-heading{text-align:center;margin-bottom:8vh}.stack-heading h2{font:400 clamp(3rem,7vw,6.5rem)/.95 var(--serif);letter-spacing:-.07em;margin:0}.stack-card{position:sticky;top:12vh;height:min(72vh,700px);margin:0 auto 7vh;overflow:hidden;transform-origin:center top;border:1px solid #ffffff20;box-shadow:0 20px 80px #0008}.stack-card:nth-of-type(2){top:14vh}.stack-card:nth-of-type(3){top:16vh}.stack-card:nth-of-type(4){top:18vh}.stack-card img{filter:saturate(.82)}.stack-card:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#0008)}.stack-card figcaption{position:absolute;z-index:2;bottom:24px;left:28px;font:italic clamp(1.4rem,3vw,2.4rem) var(--serif)}
-.film{padding:10vh 0 16vh;overflow:hidden}.film h2{text-align:center;font:400 clamp(3rem,7vw,6rem)/1 var(--serif);letter-spacing:-.07em;margin:0 20px 7vh}.film-track{display:flex;gap:20px;width:max-content;padding:0 20px;animation:filmMove 52s linear infinite}.film-track figure{width:clamp(220px,27vw,380px);height:clamp(290px,36vw,500px);padding:9px 9px 34px;background:#eee7dc;box-shadow:0 15px 45px #0006;transform:rotate(-2deg)}.film-track figure:nth-child(even){transform:rotate(2deg) translateY(22px)}.film-track img{filter:saturate(.8)}.film-track:hover{animation-play-state:paused}
-.letter{min-height:100svh;padding:15vh 9vw;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#44332e 0%,var(--ink) 68%)}.letter-inner{max-width:760px;width:100%;padding:8vh 0;border-block:1px solid #ffffff28}.letter h2{font:400 clamp(3.2rem,7vw,6.3rem)/.98 var(--serif);letter-spacing:-.07em;margin:0 0 34px}.letter p{font:400 clamp(1rem,2vw,1.2rem)/1.95 var(--serif);color:#dfd0c3;max-width:660px}.letter .sign{font-style:italic;color:var(--rose);margin-top:38px}
-.ending{height:112svh;min-height:680px;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden}.ending>img{position:absolute;inset:-5%;filter:brightness(.4) saturate(.8);transform:scale(1.1)}.ending:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink),transparent 25%,#100c0b55 70%,var(--ink))}.ending-copy{position:relative;z-index:2;padding:24px}.ending h2{font:400 clamp(3.7rem,10vw,9rem)/.9 var(--serif);letter-spacing:-.08em;margin:0}.ending p{font:italic 18px var(--serif);color:#edcabe;margin-top:28px}
-.footer{text-align:center;padding:8vh 20px 10vh;color:#a99c90;font-size:9px;letter-spacing:.18em}
-.reveal{opacity:0;transform:translateY(42px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.16,1,.3,1)}.reveal.in{opacity:1;transform:translateY(0)}
-@keyframes heroWords{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}@keyframes linePulse{0%,100%{transform:scaleX(.35);opacity:.4}50%{transform:scaleX(1);opacity:1}}@keyframes filmMove{to{transform:translateX(-50%)}}
-@media(max-width:760px){.side-line,.side-count{display:none}.hero{min-height:600px}.pause{min-height:65svh;padding:12vh 8vw}.scene{height:110svh;min-height:650px}.scene-sticky{min-height:580px}.chapter,.chapter.reverse{grid-template-columns:1fr;gap:30px;padding:12vh 8vw}.chapter.reverse .chapter-image,.chapter.reverse .chapter-copy{order:initial}.chapter-image{height:67svh;min-height:420px}.chapter-copy h2{font-size:clamp(3.2rem,12vw,5rem)}.gallery-grid{grid-template-columns:1fr;gap:8vh}.memory,.memory:nth-child(3n+2),.memory:nth-child(3n){grid-column:1;margin:0}.memory:nth-child(even){width:88%;margin-left:auto}.memory .photo{height:66svh;max-height:680px}.horizontal{height:170svh}.horizontal-card{width:82vw;height:65svh}.horizontal-card:nth-child(even){height:49svh}.stack-section{padding:12vh 7vw}.stack-card{height:64svh;top:9vh}.stack-card:nth-of-type(2){top:11vh}.stack-card:nth-of-type(3){top:13vh}.stack-card:nth-of-type(4){top:15vh}.film-track figure{width:65vw;height:86vw;max-height:440px}.letter{padding:13vh 8vw}.ending{height:90svh;min-height:580px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal,.memory{opacity:1;transform:none}.chapter-image{clip-path:none}.chapter-image img,.hero-media,.scene-image,.ending>img,.horizontal-track{transform:none!important}.film-track{animation:none}.wordline span{transform:none}}
+:root {
+  --dark: #191614;
+  --cream: #eee7dc;
+  --soft: #c9bdb0;
+  --pink: #d7aaa0;
+  --serif: Georgia, "Times New Roman", serif;
+  --plain: Arial, Helvetica, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--dark); scroll-behavior: smooth; }
+body { margin: 0; background: var(--dark); color: var(--cream); font-family: var(--plain); overflow-x: hidden; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figure { margin: 0; }
+::selection { background: var(--pink); color: var(--dark); }
+
+.hero {
+  min-height: 640px;
+  height: 100svh;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  text-align: center;
+}
+.hero-photo { position: absolute; inset: 0; }
+.hero-photo img { object-position: center 38%; filter: brightness(.52); transform: scale(1.04); animation: settle 2.5s ease-out both; }
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #100d0b25 0%, #100d0b35 55%, var(--dark) 100%);
+}
+.hero-copy { position: relative; z-index: 1; padding: 24px; animation: arrive 1.2s ease-out both; }
+.hero h1 {
+  max-width: 1000px;
+  margin: 0;
+  font: 400 clamp(4rem, 12vw, 9rem)/.9 var(--serif);
+  letter-spacing: -.065em;
+}
+.hero h1 span { display: block; color: var(--pink); font-style: italic; }
+.hero p { margin: 28px 0 0; font-size: 13px; letter-spacing: .04em; color: #f0e7dd; }
+
+section { position: relative; }
+.words {
+  min-height: 68svh;
+  padding: 13vh 9vw;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.words-inner { max-width: 960px; }
+.words h2, .scene h2, .end h2 {
+  margin: 0;
+  font: 400 clamp(3rem, 8vw, 7rem)/.98 var(--serif);
+  letter-spacing: -.06em;
+}
+.words h2 em, .scene h2 em, .end h2 em { color: var(--pink); font-weight: 400; }
+.words p, .story-copy p {
+  max-width: 500px;
+  margin: 24px auto 0;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.scene {
+  height: 108svh;
+  min-height: 640px;
+  position: relative;
+  overflow: hidden;
+}
+.scene-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.scene-photo img {
+  filter: brightness(.53);
+  transform: scale(1.06);
+  transition: transform 1.8s ease, filter 1.4s ease;
+}
+.scene-photo.shown img { transform: scale(1); filter: brightness(.58); }
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--dark), transparent 24%, transparent 72%, var(--dark));
+  pointer-events: none;
+}
+.scene-copy {
+  position: absolute;
+  z-index: 1;
+  left: 8%;
+  right: 8%;
+  bottom: 13%;
+  text-align: center;
+}
+.scene-copy p { margin: 18px auto 0; color: #e7d9ce; font-size: 13px; }
+
+.story {
+  max-width: 1380px;
+  min-height: 95svh;
+  margin: auto;
+  padding: 13vh 8vw;
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 8vw;
+  align-items: center;
+}
+.story.reverse { grid-template-columns: 1.1fr .9fr; }
+.story.reverse .story-photo { order: 0; }
+.story.reverse .story-copy { order: 1; }
+.story-photo {
+  height: min(78vh, 780px);
+  min-height: 430px;
+  overflow: hidden;
+  background: #29231f;
+  clip-path: inset(7% 7%);
+  transition: clip-path 1.1s ease;
+}
+.story-photo img {
+  transform: scale(1.08);
+  transition: transform 1.6s ease;
+  filter: saturate(.9);
+}
+.story-photo.shown { clip-path: inset(0); }
+.story-photo.shown img { transform: scale(1); }
+.story-copy h2 {
+  max-width: 620px;
+  margin: 0;
+  font: 400 clamp(2.8rem, 6.5vw, 6rem)/1 var(--serif);
+  letter-spacing: -.06em;
+}
+.story-copy h2 em { color: var(--pink); font-weight: 400; }
+.story-copy p { margin: 24px 0 0; }
+
+.photo-page { padding: 13vh 6vw 16vh; max-width: 1550px; margin: auto; }
+.photo-page h2 {
+  margin: 0 0 8vh;
+  text-align: center;
+  font: 400 clamp(3rem, 7vw, 6.5rem)/1 var(--serif);
+  letter-spacing: -.06em;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 9vh 3vw;
+  align-items: start;
+}
+.photo-item { grid-column: span 5; }
+.photo-item:nth-child(2) { grid-column: 8 / span 5; margin-top: 17vh; }
+.photo-item:nth-child(3) { grid-column: 2 / span 5; }
+.photo-item:nth-child(4) { grid-column: 8 / span 5; margin-top: 10vh; }
+.photo-item:nth-child(5) { grid-column: 2 / span 5; margin-top: 4vh; }
+.photo-item .photo-box { height: min(72vh, 700px); overflow: hidden; background: #29231f; }
+.photo-item img { transform: scale(1.06); transition: transform 1.4s ease; filter: saturate(.9); }
+.photo-item.shown img { transform: scale(1); }
+.photo-item figcaption { margin-top: 14px; color: #d7c8bb; font: italic 17px var(--serif); }
+
+.photo-row {
+  padding: 9vh 0 13vh;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #8f7770 transparent;
+}
+.photo-row-inner { display: flex; width: max-content; gap: 18px; padding: 0 6vw; }
+.photo-row figure {
+  width: clamp(210px, 27vw, 360px);
+  height: clamp(270px, 35vw, 440px);
+  padding: 9px 9px 34px;
+  background: #eee7dc;
+  transform: rotate(-1.5deg);
+}
+.photo-row figure:nth-child(even) { transform: rotate(1.5deg) translateY(18px); }
+.photo-row img { filter: saturate(.9); }
+
+.letter {
+  min-height: 100svh;
+  padding: 14vh 9vw;
+  display: grid;
+  place-items: center;
+  background: #211b18;
+}
+.letter-inner { width: 100%; max-width: 760px; padding: 7vh 0; border-top: 1px solid #ffffff35; border-bottom: 1px solid #ffffff35; }
+.letter h2 { margin: 0 0 32px; font: 400 clamp(3rem, 7vw, 6rem)/1 var(--serif); letter-spacing: -.06em; }
+.letter p { max-width: 660px; color: #e1d5c9; font: 400 17px/1.9 var(--serif); }
+.letter .sign { margin-top: 38px; color: var(--pink); font-style: italic; }
+
+.end {
+  min-height: 90svh;
+  height: 105svh;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  text-align: center;
+}
+.end img { position: absolute; inset: 0; filter: brightness(.43); }
+.end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--dark), transparent 35%, #100d0b40 70%, var(--dark)); }
+.end-copy { position: relative; z-index: 1; padding: 24px; }
+.end p { margin: 22px auto 0; font: italic 19px var(--serif); color: #f0d2c8; }
+.footer { padding: 7vh 20px 9vh; text-align: center; color: #b8aa9d; font-size: 12px; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.reveal.shown { opacity: 1; transform: translateY(0); }
+.line { display: block; overflow: hidden; }
+.line span { display: inline-block; transform: translateY(110%); transition: transform .85s ease; }
+.line.shown span { transform: translateY(0); }
+
+@keyframes settle { from { transform: scale(1.12); } to { transform: scale(1.04); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 760px) {
+  .hero { min-height: 580px; }
+  .hero h1 { font-size: clamp(3.8rem, 15vw, 6rem); }
+  .words { min-height: 62svh; padding: 11vh 8vw; }
+  .scene { height: 90svh; min-height: 560px; }
+  .scene-copy { bottom: 11%; }
+  .story, .story.reverse { grid-template-columns: 1fr; gap: 28px; padding: 11vh 8vw; }
+  .story.reverse .story-photo, .story.reverse .story-copy { order: initial; }
+  .story-photo { height: 65svh; min-height: 390px; }
+  .story-copy h2 { font-size: clamp(3rem, 11vw, 4.8rem); }
+  .photo-grid { grid-template-columns: 1fr; gap: 7vh; }
+  .photo-item, .photo-item:nth-child(2), .photo-item:nth-child(3), .photo-item:nth-child(4), .photo-item:nth-child(5) { grid-column: 1; margin: 0; }
+  .photo-item:nth-child(even) { width: 88%; margin-left: auto; }
+  .photo-item .photo-box { height: 65svh; max-height: 620px; }
+  .photo-row figure { width: 68vw; height: 86vw; max-height: 420px; }
+  .letter { padding: 11vh 8vw; }
+  .letter p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+  .line span { transform: none; }
+  .story-photo { clip-path: none; }
+  .story-photo img, .photo-item img, .scene-photo img { transform: none; }
+}
 </style>
 </head>
 <body>
-<div class="progress"><i id="progress"></i></div><div class="side-line"><i id="sideProgress"></i></div><div class="side-count" id="sideCount">01 / 08</div><div class="grain"></div>
 <main>
-<section class="hero" data-chapter><div class="hero-media" id="heroMedia"><img src="assets/together.webp" alt="A photo of us together"></div><div class="hero-copy"><h1>Hi, my bebe<em>Carmela!</em></h1><p>Almost four months of talking. Two months of us. ♡</p></div><div class="scroll-cue">SCROLL SLOWLY PO</div></section>
-<section class="pause" data-chapter><div class="reveal"><h2>Almost four months.<br><em>And look at us now.</em></h2><p>It has been almost four months since we first started talking, and about two months since I got to call you my girlfriend. I am really, really happy it is you.</p></div></section>
-<section class="scene" data-chapter><div class="scene-sticky"><div class="scene-image" id="sceneOne"><img src="assets/bench.webp" alt="Carmela smiling on a bench"></div><div class="scene-copy reveal"><h2>And then I met<br>my prettiest girl.</h2><p>LEAFCAMP 2.0</p></div></div></section>
-<section class="chapter" data-chapter><div class="chapter-copy reveal"><span class="date">AND I STILL MEAN IT</span><h2><span class="wordline"><span>Still the</span></span><span class="wordline"><span>prettiest girl</span></span><em>I've ever seen.</em></h2><p>And no, I am not just saying that because you are my girlfriend. Okay, maybe a little. But I really do think you are the prettiest, bebe.</p></div><div class="chapter-image"><img src="assets/playful.webp" alt="Carmela making a playful face"></div></section>
-<section class="pause" data-chapter><div class="reveal"><h2>My girlfriend.<br><em>My bestfriend.</em></h2><p>How did I get this lucky? I get to have the prettiest girl and my favorite person to talk to, laugh with, and annoy a little every day.</p></div></section>
-<section class="scene" data-chapter><div class="scene-sticky"><div class="scene-image" id="sceneTwo"><img src="assets/together.webp" alt="A selfie of us together"></div><div class="scene-copy reveal"><h2>You're the coolest girl<br>on campus.</h2><p>AND MY FAVORITE PERSON, TOO.</p></div></div></section>
-<section class="chapter reverse" data-chapter><div class="chapter-image"><img src="assets/bench.webp" alt="Carmela smiling"></div><div class="chapter-copy reveal"><span class="date">OUR LITTLE ROUTINE</span><h2>The little things<br><em>are my favorites.</em></h2><p>Our Sundays, beach walks, random talks, laughs, and all those ordinary moments. I hope we get to make a lot more of them together.</p></div></section>
-<section class="chapter" data-chapter><div class="chapter-copy reveal"><span class="date">AUGUST 19</span><h2>The night<br>everything felt<br><em>a little different.</em></h2><p>I still remember that late night by the beach, when I asked if I could court you. I was nervous, but I am so glad I asked. I would choose that moment again.</p></div><div class="chapter-image"><img src="assets/together.webp" alt="The two of us together"></div></section>
-<section class="gallery" data-chapter><div class="gallery-head reveal"><h2>My favorite girl.<br>In every frame.</h2><p>And yes, I am going to keep taking pictures of you. Sorry, bebe.</p></div><div class="gallery-grid">
-<figure class="memory"><div class="photo"><img loading="lazy" src="assets/bench.webp" alt="Carmela smiling"></div><figcaption>My prettiest bebe.</figcaption></figure>
-<figure class="memory"><div class="photo"><img loading="lazy" src="assets/together.webp" alt="Us together"></div><figcaption>My favorite person.</figcaption></figure>
-<figure class="memory"><div class="photo"><img loading="lazy" src="assets/playful.webp" alt="Carmela being playful"></div><figcaption>The cutest little expressions.</figcaption></figure>
-<figure class="memory"><div class="photo"><img loading="lazy" src="assets/together.webp" alt="A memory together"></div><figcaption>My girl and my bestfriend.</figcaption></figure>
-<figure class="memory"><div class="photo"><img loading="lazy" src="assets/bench.webp" alt="Carmela on the bench"></div><figcaption>The coolest girl on campus.</figcaption></figure>
-<figure class="memory"><div class="photo"><img loading="lazy" src="assets/playful.webp" alt="A playful selfie"></div><figcaption>Still making me smile.</figcaption></figure>
-</div></section>
-<section class="horizontal" data-chapter><div class="horizontal-pin"><div class="horizontal-track" id="horizontalTrack">
-<figure class="horizontal-card"><img src="assets/together.webp" alt="Us together"><span>My prettiest girl.</span></figure><figure class="horizontal-card"><img src="assets/bench.webp" alt="Carmela smiling"><span>The coolest girl on campus.</span></figure><figure class="horizontal-card"><img src="assets/playful.webp" alt="Carmela being playful"><span>My favorite bestfriend.</span></figure><figure class="horizontal-card"><img src="assets/together.webp" alt="A memory together"><span>I got lucky with you.</span></figure>
-</div></div></section>
-<section class="stack-section" data-chapter><div class="stack-heading reveal"><h2>My favorite girl<br>in every frame.</h2></div>
-<figure class="stack-card"><img src="assets/bench.webp" alt="Carmela smiling"><figcaption>My pretty bebe.</figcaption></figure>
-<figure class="stack-card"><img src="assets/playful.webp" alt="Carmela being playful"><figcaption>Your funny side.</figcaption></figure>
-<figure class="stack-card"><img src="assets/together.webp" alt="Us together"><figcaption>My bestfriend, too.</figcaption></figure>
-</section>
-<section class="film"><h2 class="reveal">I could look at you in every frame.</h2><div class="film-track">
-<figure><img src="assets/together.webp" alt="Us together"></figure><figure><img src="assets/bench.webp" alt="Carmela smiling"></figure><figure><img src="assets/playful.webp" alt="Carmela being playful"></figure><figure><img src="assets/bench.webp" alt="Carmela smiling"></figure><figure><img src="assets/together.webp" alt="Us together"></figure><figure><img src="assets/playful.webp" alt="Carmela being playful"></figure><figure><img src="assets/together.webp" alt="Us together"></figure><figure><img src="assets/bench.webp" alt="Carmela smiling"></figure><figure><img src="assets/playful.webp" alt="Carmela being playful"></figure>
-</div></section>
-<section class="pause" data-chapter><div class="reveal"><h2>Two months together.<br><em>So much to be thankful for.</em></h2><p>I am really thankful to have a girl like you, Carmela. My girlfriend, my bestfriend, and someone I want beside me through the easy days and the not-so-easy ones. I hope you know you can count on me, too.</p></div></section>
-<section class="letter" data-chapter><div class="letter-inner reveal"><h2>Hi, my bebe Carmela!</h2><p>Happy second monthsary, my pretty girl. ♡</p><p>It has been almost four months since we first started talking, and about two months since we became a couple. It is still a little crazy to me that I get to call you my girlfriend.</p><p>You are the prettiest girl I have ever seen, and you are also the coolest girl on campus. But more than that, you are my bestfriend. I love that I can laugh with you, talk to you, and just be myself around you.</p><p>Thank you for being here, for staying by my side, and for making even ordinary days feel special. I hope I can be that person for you, too — someone you can count on, someone who listens, and someone who chooses you every day.</p><p>I am so thankful to have a girl like you. Here is to more memories, more laughs, more dates, and many more months together. I am excited for all of it, bebe.</p><p class="sign">Your boy, John Rish ♡</p></div></section>
-<section class="ending" data-chapter><img src="assets/together.webp" alt="A favorite photo of us together"><div class="ending-copy reveal"><h2>My girl.<br><em>My bestfriend.</em></h2><p>Happy second monthsary, Carmela. I am so lucky to have you. ♡</p></div></section>
-</main><footer class="footer">MADE WITH LOVE, JUST FOR YOU · 24 DECEMBER</footer>
+  <section class="hero">
+    <div class="hero-photo"><img src="assets/together.webp" alt="A photo of us together"></div>
+    <div class="hero-copy">
+      <h1>Hi, my bebe <span>Carmela!</span></h1>
+      <p>Almost four months of talking. Two months together. ♡</p>
+    </div>
+  </section>
+
+  <section class="words">
+    <div class="words-inner reveal">
+      <h2>It has been almost four months since we first talked.</h2>
+      <p>And it has been about two months since you became my girlfriend. I still feel lucky when I say that.</p>
+    </div>
+  </section>
+
+  <section class="scene">
+    <div class="scene-photo"><img src="assets/bench.webp" alt="Carmela smiling on a bench"></div>
+    <div class="scene-copy reveal">
+      <h2>I still remember<br>seeing you at camp.</h2>
+      <p>Leafcamp 2.0</p>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="story-copy reveal">
+      <h2>You were the <em>coolest girl</em> on campus.</h2>
+      <p>I thought you were pretty then. I still think you are the prettiest girl I have ever seen.</p>
+    </div>
+    <div class="story-photo"><img src="assets/playful.webp" alt="Carmela making a playful face"></div>
+  </section>
+
+  <section class="words">
+    <div class="words-inner reveal">
+      <h2>Now I get to call you my girlfriend.</h2>
+      <p>And my best friend, too. I like that I can talk to you, laugh with you, and be myself around you.</p>
+    </div>
+  </section>
+
+  <section class="scene">
+    <div class="scene-photo"><img src="assets/together.webp" alt="A photo of us together"></div>
+    <div class="scene-copy reveal">
+      <h2>My pretty girl.<br><em>My best friend.</em></h2>
+    </div>
+  </section>
+
+  <section class="story reverse">
+    <div class="story-photo"><img src="assets/bench.webp" alt="Carmela smiling"></div>
+    <div class="story-copy reveal">
+      <h2>I love our <em>simple days.</em></h2>
+      <p>Our Sundays, beach walks, random talks, and laughs. I hope we get to make many more memories like these.</p>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="story-copy reveal">
+      <h2>I am glad I <em>asked you.</em></h2>
+      <p>I still remember that late night by the beach on August 19. I was nervous when I asked if I could court you. I am glad I found the courage to ask.</p>
+    </div>
+    <div class="story-photo"><img src="assets/together.webp" alt="The two of us together"></div>
+  </section>
+
+  <section class="photo-page">
+    <h2>My favorite girl.<br>In every photo.</h2>
+    <div class="photo-grid">
+      <figure class="photo-item"><div class="photo-box"><img loading="lazy" src="assets/bench.webp" alt="Carmela smiling"></div><figcaption>My prettiest bebe.</figcaption></figure>
+      <figure class="photo-item"><div class="photo-box"><img loading="lazy" src="assets/together.webp" alt="Us together"></div><figcaption>My favorite person.</figcaption></figure>
+      <figure class="photo-item"><div class="photo-box"><img loading="lazy" src="assets/playful.webp" alt="Carmela being playful"></div><figcaption>Your funny little faces.</figcaption></figure>
+      <figure class="photo-item"><div class="photo-box"><img loading="lazy" src="assets/together.webp" alt="A memory together"></div><figcaption>My girl and my best friend.</figcaption></figure>
+      <figure class="photo-item"><div class="photo-box"><img loading="lazy" src="assets/bench.webp" alt="Carmela on the bench"></div><figcaption>The coolest girl on campus.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="photo-row" aria-label="More photos of us">
+    <div class="photo-row-inner">
+      <figure><img loading="lazy" src="assets/together.webp" alt="Us together"></figure>
+      <figure><img loading="lazy" src="assets/bench.webp" alt="Carmela smiling"></figure>
+      <figure><img loading="lazy" src="assets/playful.webp" alt="Carmela being playful"></figure>
+      <figure><img loading="lazy" src="assets/together.webp" alt="A photo together"></figure>
+    </div>
+  </section>
+
+  <section class="words">
+    <div class="words-inner reveal">
+      <h2>I am thankful to have you.</h2>
+      <p>Thank you for being by my side. I want you to know that I will do my best to be there for you, too.</p>
+    </div>
+  </section>
+
+  <section class="letter">
+    <div class="letter-inner reveal">
+      <h2>Hi, my bebe Carmela!</h2>
+      <p>Happy second monthsary, my pretty girl. ♡</p>
+      <p>It has been almost four months since we first started talking, and about two months since we became a couple. I am so happy that I get to call you my girlfriend.</p>
+      <p>You are the prettiest girl I have ever seen. You are also the coolest girl on campus. But you are more than that to me. You are my best friend. I love that I can laugh with you, talk to you, and be myself around you.</p>
+      <p>Thank you for being here and for staying by my side. I want to be there for you, too. I want to listen to you, support you, and make you feel loved.</p>
+      <p>I am very thankful to have a girl like you. I look forward to more Sundays, beach walks, food trips, random talks, and more months together.</p>
+      <p class="sign">Your boy, John Rish ♡</p>
+    </div>
+  </section>
+
+  <section class="end">
+    <img src="assets/together.webp" alt="A favorite photo of us together">
+    <div class="end-copy reveal">
+      <h2>My girl.<br><em>My best friend.</em></h2>
+      <p>Happy second monthsary, Carmela. I love you. ♡</p>
+    </div>
+  </section>
+</main>
+<footer class="footer">Made for Carmela, with love. — John Rish</footer>
 <script>
-(()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const progress=document.getElementById('progress'),side=document.getElementById('sideProgress'),count=document.getElementById('sideCount'),chapters=[...document.querySelectorAll('[data-chapter]')],reveal=[...document.querySelectorAll('.reveal,.chapter-image,.memory,.wordline')];const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target)}}),{threshold:.14,rootMargin:'0px 0px -5% 0px'});reveal.forEach(el=>observer.observe(el));let busy=false;function update(){const max=document.documentElement.scrollHeight-innerHeight,p=max?scrollY/max:0;progress.style.width=(p*100)+'%';side.style.height=(p*100)+'%';let active=0;chapters.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.55)active=i});count.textContent=String(active+1).padStart(2,'0')+' / '+String(chapters.length).padStart(2,'0');if(!reduced){const hero=document.getElementById('heroMedia'),hr=hero.parentElement.getBoundingClientRect();hero.style.transform='translate3d(0,'+(-hr.top*.16)+'px,0) scale('+(1.13+Math.min(.12,scrollY/5000))+')';document.querySelectorAll('.scene').forEach(s=>{const r=s.getBoundingClientRect(),image=s.querySelector('.scene-image'),progressIn=Math.min(1,Math.max(0,(innerHeight-r.top)/(r.height+innerHeight)));image.style.transform='translate3d(0,'+((progressIn-.5)*-65)+'px,0) scale('+(1.08+progressIn*.12)+')';image.style.clipPath='inset('+Math.max(0,8-progressIn*8)+'% '+Math.max(0,5-progressIn*5)+'%)'});const hs=document.querySelector('.horizontal'),track=document.getElementById('horizontalTrack');if(hs&&track){const r=hs.getBoundingClientRect(),range=hs.offsetHeight-innerHeight,travel=Math.max(0,track.scrollWidth-innerWidth);const t=Math.min(1,Math.max(0,-r.top/range));track.style.transform='translate3d('+(-travel*t)+'px,0,0)'}}busy=false}function onScroll(){if(!busy){requestAnimationFrame(update);busy=true}}if(reduced){progress.style.width='100%';reveal.forEach(el=>el.classList.add('in'))}else{addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',update,{passive:true});update()} })();
+(() => {
+  const items = document.querySelectorAll('.reveal, .story-photo, .scene-photo, .photo-item, .line');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(item => item.classList.add('shown'));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('shown');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.16, rootMargin: '0px 0px -4% 0px' });
+  items.forEach(item => observer.observe(item));
+})();
 </script>
-</body></html>
+</body>
+</html>
