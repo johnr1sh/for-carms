@@ -418,11 +418,11 @@
       transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease;
     }
     .end-note.is-visible::before { transform:scale(1.2); opacity:1; }
-    .end-note span {
+    .end-note .end-note-line {
       display:inline-block; opacity:0; transform:translate3d(0,18px,0); filter:blur(6px);
       transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease;
     }
-    .end-note.is-visible span { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
+    .end-note.is-visible .end-note-line { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
     @media(max-width:700px) {
       .story-photo::before { display:none; }
     }
@@ -431,15 +431,103 @@
       .floating-hearts { display:none; }
       .page-progress { display:none; }
       .opening-title-line { overflow:visible; }
-      .end-note::before,.end-note span { transition:none!important; opacity:1; transform:none; filter:none; }
+      .end-note::before,.end-note .end-note-line,.end-note .heart-keepsake,.end-note .back-to-start { transition:none!important; opacity:1; transform:none; filter:none; }
     }
 
+
+    /* A small keepsake gives the last screen a little depth without covering the photos. */
+    .memory-counter {
+      position:absolute; z-index:60; right:clamp(18px,4vw,42px); bottom:25px;
+      display:flex; align-items:center; gap:8px; min-width:76px; justify-content:center;
+      padding:9px 13px; border:1px solid rgba(255,239,246,.2); border-radius:999px;
+      background:rgba(26,17,24,.34); color:rgba(255,245,248,.86);
+      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      font:500 11px/1 var(--sans); letter-spacing:.12em; font-variant-numeric:tabular-nums;
+      pointer-events:none; opacity:0; transform:translate3d(0,8px,0);
+      transition:opacity .45s ease,transform .45s ease;
+    }
+    .memory-counter #memoryCurrent { color:#ffd7e7; }
+    .memory-separator { opacity:.55; }
+    .heart-keepsake {
+      position:relative; display:grid; place-items:center; width:clamp(118px,19vw,176px);
+      aspect-ratio:1.1; margin:0 auto 12px; perspective:900px; transform-style:preserve-3d;
+      opacity:0; filter:drop-shadow(0 18px 26px rgba(71,20,48,.22));
+      will-change:transform,opacity;
+    }
+    .heart-keepsake::before {
+      position:absolute; z-index:-1; inset:24%; border-radius:50%; content:"";
+      background:rgba(246,151,190,.38); filter:blur(28px); transform:translateZ(-28px) scale(1.15);
+    }
+    .heart-keepsake img {
+      position:relative; z-index:2; display:block; width:100%; height:100%; object-fit:contain;
+      transform:translateZ(28px) rotateY(-10deg) rotateX(7deg);
+      filter:drop-shadow(0 13px 17px rgba(85,24,57,.25));
+      animation:heart-keepsake-float 6.8s ease-in-out infinite;
+      backface-visibility:hidden;
+    }
+    .heart-keepsake .heart-glyph {
+      position:absolute; z-index:1; color:#f5a7c5; font:400 clamp(6rem,12vw,9rem)/1 var(--serif);
+      opacity:0; transform:translateZ(16px) rotateY(-10deg);
+      text-shadow:1px 2px 0 #d56b99,2px 4px 0 #c65587,3px 6px 0 #a94470,0 18px 24px rgba(83,22,53,.28);
+    }
+    .heart-keepsake.is-fallback .heart-glyph { opacity:1; }
+    .heart-keepsake.is-fallback img { display:none; }
+    @keyframes heart-keepsake-float {
+      0%,100% { transform:translate3d(0,2px,28px) rotateY(-10deg) rotateX(7deg); }
+      50% { transform:translate3d(0,-9px,42px) rotateY(9deg) rotateX(-3deg); }
+    }
+    .end-note-inner {
+      display:flex; flex-direction:column; align-items:center; gap:9px;
+      width:min(100%,520px); margin:0 auto;
+    }
+    .end-note-line {
+      margin:0; color:#fceaf1; font:italic clamp(1.25rem,2.8vw,1.65rem)/1.2 var(--serif);
+      letter-spacing:.015em;
+    }
+    .back-to-start {
+      display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:12px;
+      margin-top:7px; padding:10px 17px; border:1px solid rgba(244,184,207,.4);
+      border-radius:999px; color:#f8dce8; font:500 11px/1 var(--sans);
+      letter-spacing:.07em; text-decoration:none; opacity:0; transform:translateY(12px);
+      transition:color .3s ease,border-color .3s ease,background .3s ease,transform .3s ease,opacity .7s ease;
+    }
+    .back-to-start span { font:400 16px/1 var(--sans); transition:transform .3s ease; }
+    .end-note.is-visible .back-to-start { opacity:1; transform:translateY(0); }
+    .back-to-start:hover {
+      color:#fff; border-color:rgba(255,211,228,.8); background:rgba(248,184,209,.1);
+    }
+    .back-to-start:hover span { transform:translateY(-3px); }
+    .back-to-start:focus-visible { outline:2px solid #ffd6e6; outline-offset:4px; }
+    .asset-credit {
+      display:inline-block; margin-top:26px; color:rgba(255,234,242,.42);
+      font:400 9px/1.5 var(--sans); letter-spacing:.045em; text-decoration:none;
+      transition:color .25s ease;
+    }
+    .asset-credit:hover { color:rgba(255,234,242,.82); }
+    .story-photo img { transform-style:preserve-3d; }
+    .story-copy { transform-style:preserve-3d; }
+    @media(max-width:700px) {
+      .memory-counter { right:16px; bottom:16px; min-width:68px; padding:8px 10px; }
+      .end-note { padding:34px 18px 42px; }
+      .heart-keepsake { width:126px; margin-bottom:5px; }
+      .asset-credit { margin-top:19px; }
+    }
+    @media(hover:hover) and (pointer:fine) {
+      .back-to-start:hover { transform:translateY(-2px); }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .memory-counter { display:none; }
+      .heart-keepsake { opacity:1!important; animation:none!important; filter:none; transform:none!important; }
+      .heart-keepsake img { animation:none!important; transform:none!important; }
+      .back-to-start { opacity:1!important; transform:none!important; }
+      .back-to-start span { transition:none!important; }
+    }
   </style>
 </head>
 <body>
   <main>
     <div class="page-progress" aria-hidden="true"><span></span></div>
-    <section class="opening" aria-label="A message for Carmela">
+    <section class="opening" id="top" aria-label="A message for Carmela">
       <div class="opening-stage">
         <div class="opening-photo">
           <img
@@ -475,11 +563,24 @@
     <section class="story-run" id="ourStory" aria-label="Our story">
       <div class="story-stage" id="storyStage">
         <div class="story-slides" id="storySlides"></div>
+        <div class="memory-counter" id="memoryCounter" aria-hidden="true">
+          <span id="memoryCurrent">01</span><span class="memory-separator">/</span><span>15</span>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="end-note"><span>Made for you, bebe. ♡</span></footer>
+  <footer class="end-note">
+    <div class="end-note-inner">
+      <div class="heart-keepsake" aria-hidden="true">
+        <span class="heart-glyph">♥</span>
+        <img src="https://openclipart.org/download/308447" alt="" width="180" height="160" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+      </div>
+      <p class="end-note-line">Made for you, bebe. ♡</p>
+      <a class="back-to-start" href="#top">From the first hello <span aria-hidden="true">↑</span></a>
+    </div>
+    <a class="asset-credit" href="https://openclipart.org/detail/308447/girly-heart-in-pinks" target="_blank" rel="noopener noreferrer">Heart artwork by Katze2122 · Openclipart (CC0)</a>
+  </footer>
 
   <script>
     (() => {
@@ -586,6 +687,11 @@
       const wordLine = document.getElementById("wordLine");
       const storyStage = document.getElementById("storyStage");
       const storySlides = document.getElementById("storySlides");
+      const memoryCounter = document.getElementById("memoryCounter");
+      const memoryCurrent = document.getElementById("memoryCurrent");
+      const heartKeepsake = document.querySelector(".heart-keepsake");
+      const heartArtwork = heartKeepsake?.querySelector("img");
+      const replayLink = document.querySelector(".back-to-start");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const clamp = value => Math.max(0, Math.min(1, value));
       const smooth = value => {
@@ -656,6 +762,9 @@
 
       let frame = 0;
       let lastLoaded = -1;
+      let lastActive = -1;
+      let pointerX = 0;
+      let pointerY = 0;
       const paint = () => {
         frame = 0;
         if (!opening.isConnected || !wordRun.isConnected || !storyRun.isConnected) return;
@@ -666,7 +775,8 @@
           openingCopy.style.opacity = "1";
           openingCopy.style.visibility = "visible";
           wordTrack.style.transform = "none";
-          slides.forEach(item => {
+          slides.forEach((item,index) => {
+            ensureLoaded(index);
             item.photo.style.clipPath = "none";
             item.image.style.transform = "none";
             item.copy.style.opacity = "1";
@@ -701,6 +811,12 @@
         const progress = sectionProgress(storyRun, storyStage);
         const position = progress * slides.length;
         const active = Math.min(slides.length - 1, Math.floor(position));
+        if (active !== lastActive) {
+          memoryCurrent.textContent = String(active + 1).padStart(2, "0");
+          lastActive = active;
+        }
+        memoryCounter.style.opacity = String(smooth(progress / .035));
+        memoryCounter.style.transform = "translate3d(0," + ((1 - smooth(progress / .035)) * 8) + "px,0)";
         if (active !== lastLoaded) {
           ensureLoaded(active);
           ensureLoaded(active + 1);
@@ -715,16 +831,23 @@
           const imageReveal = smooth(local / .24);
           if (index === 0) {
             item.photo.style.clipPath = "none";
-          } else if (index % 3 === 1) {
-            item.photo.style.clipPath =
-              "inset(0 0 " + ((1 - imageReveal) * 100) + "% 0)";
-          } else if (index % 3 === 2) {
-            item.photo.style.clipPath =
-              "inset(0 " + ((1 - imageReveal) * 100) + "% 0 0)";
           } else {
-            const diagonal = Math.min(100, imageReveal * 100 + 18);
-            item.photo.style.clipPath =
-              "polygon(0 0," + (imageReveal * 100) + "% 0," + diagonal + "% 100%,0 100%)";
+            const reveal = (1 - imageReveal) * 100;
+            const mode = index % 5;
+            if (mode === 1) {
+              item.photo.style.clipPath = "inset(0 0 " + reveal + "% 0)";
+            } else if (mode === 2) {
+              item.photo.style.clipPath = "inset(0 0 0 " + reveal + "%)";
+            } else if (mode === 3) {
+              const diagonal = Math.min(100, imageReveal * 100 + 18);
+              item.photo.style.clipPath =
+                "polygon(0 0," + (imageReveal * 100) + "% 0," + diagonal + "% 100%,0 100%)";
+            } else if (mode === 4) {
+              item.photo.style.clipPath = "circle(" + (imageReveal * 145) + "% at 50% 50%)";
+            } else {
+              const split = reveal / 2;
+              item.photo.style.clipPath = "inset(0 " + split + "% 0 " + split + "% round " + (reveal * .22) + "px)";
+            }
           }
 
           const imageScale = 1.18 - imageReveal * .105;
@@ -732,7 +855,7 @@
           const driftX = (1 - imageReveal) * (index % 2 === 0 ? -1.4 : 1.4);
           const tilt = (1 - imageReveal) * (index % 2 === 0 ? -.45 : .45);
           item.image.style.transform =
-            "translate3d(" + driftX + "%," + driftY + "%,0) scale(" + imageScale + ") rotate(" + tilt + "deg)";
+            "translate3d(" + (driftX + pointerX * .22) + "%," + (driftY + pointerY * .22) + "%,0) scale(" + imageScale + ") rotate(" + tilt + "deg) rotateX(" + (pointerY * -1.15) + "deg) rotateY(" + (pointerX * 1.35) + "deg)";
           const lightSweep = smooth((local - .04) / .38) * (1 - smooth((local - .55) / .28));
           item.photo.style.setProperty("--light-sweep", String(lightSweep));
           item.photo.style.setProperty("--light-position", (local * 170 - 35) + "%");
@@ -748,7 +871,8 @@
 
           item.copy.style.opacity = String(opacity);
           item.copy.style.visibility = opacity > .01 ? "visible" : "hidden";
-          item.copy.style.transform = "translate3d(0," + y + "px,0)";
+          item.copy.style.transform =
+            "translate3d(0," + y + "px,0) rotateX(" + ((1 - enter) * 6 - leave * 4) + "deg)";
 
           item.lines.forEach((line, lineIndex) => {
             const lineProgress = index === 0
@@ -829,6 +953,19 @@
                   repeat: -1, ease: "none"
                 });
             });
+            gsap.fromTo(".heart-keepsake",
+              { autoAlpha: 0, scale: .78, rotateY: -24 },
+              {
+                autoAlpha: 1, scale: 1, rotateY: 0, duration: 1.35,
+                ease: "elastic.out(1,.58)",
+                scrollTrigger: { trigger: footer, start: "top 91%", once: true }
+              });
+            gsap.fromTo(".back-to-start",
+              { autoAlpha: 0, y: 14 },
+              {
+                autoAlpha: 1, y: 0, duration: .8, delay: .18, ease: "power3.out",
+                scrollTrigger: { trigger: footer, start: "top 91%", once: true }
+              });
             ScrollTrigger.create({
               trigger: footer, start: "top 86%", once: true,
               onEnter: () => footer.classList.add("is-visible")
@@ -838,6 +975,22 @@
         });
       };
       window.addEventListener("load", initMotionFramework, { once: true });
+
+      if (heartArtwork && heartKeepsake) {
+        heartArtwork.addEventListener("error", () => heartKeepsake.classList.add("is-fallback"), { once: true });
+      }
+      replayLink?.addEventListener("click", event => {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+      });
+      if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+        window.addEventListener("pointermove", event => {
+          if (event.pointerType !== "mouse") return;
+          pointerX = (event.clientX / Math.max(1, window.innerWidth) - .5) * 2;
+          pointerY = (event.clientY / Math.max(1, window.innerHeight) - .5) * 2;
+          schedule();
+        }, { passive: true });
+      }
 
       measureWordRun();
       ensureLoaded(0);
