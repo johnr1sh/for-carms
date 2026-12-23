@@ -59,6 +59,24 @@
     }
     body { -webkit-tap-highlight-color: transparent; }
     html { background: var(--ink); scroll-behavior: auto; }
+    .time-lock {
+      position:fixed; z-index:1000; inset:0; display:grid; place-items:center;
+      padding:28px; background:#1a1118; color:#fff2f6; text-align:center;
+    }
+    .time-lock[hidden] { display:none; }
+    .time-lock-inner { width:min(100%,560px); }
+    .time-lock h1 {
+      margin:0; font:400 clamp(2.8rem,9vw,5.8rem)/.98 var(--serif);
+      letter-spacing:-.045em;
+    }
+    .time-lock p {
+      margin:22px 0 0; color:rgba(255,242,246,.78);
+      font:500 clamp(15px,2.4vw,19px)/1.6 var(--sans);
+    }
+    .time-lock .lock-date {
+      display:block; margin-top:28px; color:var(--accent);
+      font:500 11px/1.4 var(--sans); letter-spacing:.14em; text-transform:uppercase;
+    }
     body {
       margin: 0;
       overflow-x: hidden;
@@ -567,6 +585,13 @@
   </style>
 </head>
 <body>
+  <section class="time-lock" id="timeLock" aria-live="polite" aria-label="Countdown until the page opens">
+    <div class="time-lock-inner">
+      <h1>Just a little longer, Bebe.</h1>
+      <p id="timeLockCountdown">The page will open soon.</p>
+      <span class="lock-date">December 24, 2026</span>
+    </div>
+  </section>
   <main>
     <div class="page-progress" aria-hidden="true"><span></span></div>
     <section class="opening" id="top" aria-label="A message for bebe">
@@ -976,6 +1001,41 @@
     })();
   </script>
 
+  <script>
+    (() => {
+      const lock = document.getElementById("timeLock");
+      const countdown = document.getElementById("timeLockCountdown");
+      const unlockAt = new Date("2026-12-24T00:00:00+08:00").getTime();
+
+      const updateCountdown = () => {
+        const remaining = unlockAt - Date.now();
+        if (remaining <= 0) {
+          lock.hidden = true;
+          document.body.style.overflow = "";
+          window.clearInterval(timer);
+          return;
+        }
+
+        document.body.style.overflow = "hidden";
+        const totalMinutes = Math.ceil(remaining / 60000);
+        const days = Math.floor(totalMinutes / 1440);
+        const hours = Math.floor((totalMinutes % 1440) / 60);
+        const minutes = totalMinutes % 60;
+        let message;
+        if (days > 0) {
+          message = days + (days === 1 ? " day" : " days") +
+            (hours ? " and " + hours + (hours === 1 ? " hour" : " hours") : "") + " left.";
+        } else {
+          message = hours + (hours === 1 ? " hour" : " hours") +
+            " and " + minutes + (minutes === 1 ? " minute" : " minutes") + " left.";
+        }
+        countdown.textContent = message;
+      };
+
+      updateCountdown();
+      const timer = window.setInterval(updateCountdown, 1000);
+    })();
+  </script>
   <script>
     // Keep the page at its intended scale on touch devices.
     document.addEventListener("gesturestart", event => event.preventDefault(), { passive: false });
