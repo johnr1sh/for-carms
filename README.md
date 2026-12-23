@@ -24,9 +24,9 @@ The page uses responsive `srcset` values. It loads the opening image first, then
 
 ## Motion
 
-The opening photo moves gently with the scroll. The story stays pinned while each new photo rises into view with a straight-edged vertical reveal. There are no circular masks.
+The opening photo moves with the scroll. A pinned horizontal-reading section follows it. Vertical scrolling moves one large sentence from right to left. The section measures its travel distance from the text width and viewport size, and it becomes a normal text block when reduced motion is enabled.
 
-Each photo settles before its text appears. The text stays on screen through most of the scene and leaves only near the end. Each scene has a longer scroll interval so there is time to read. Scrolling backwards reverses the sequence.
+The photo story uses three non-circular reveals: a rising wipe, a side wipe and a diagonal wipe. Text entrances alternate direction. Each photo settles before its words appear, and the words remain visible through most of each scene. Scrolling backwards reverses the sequence.
 
 The site uses plain HTML, CSS and JavaScript. There are no animation frameworks or external font requests. Reduced-motion settings show the photos as regular full-screen scenes.
 
