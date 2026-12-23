@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://for-carms-git-main-john-rish-ladicas-projects.vercel.app/sitemap.xml
