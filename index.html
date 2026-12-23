@@ -344,6 +344,66 @@
         transform: none !important;
       }
     }
+
+    /* Opening title: each line rises through its own mask. */
+    .opening-copy h1 { overflow: visible; }
+    .opening-title-line { display:block; overflow:hidden; padding:.035em .06em .09em; }
+    .opening-title-line > span {
+      display:block;
+      animation: openingRise 1.15s cubic-bezier(.2,.75,.2,1) both;
+    }
+    .opening-title-line:nth-child(2) > span { animation-delay:.16s; }
+    @keyframes openingRise {
+      from { opacity:0; filter:blur(12px); transform:translate3d(0,115%,0) rotate(2deg); }
+      to { opacity:1; filter:blur(0); transform:translate3d(0,0,0) rotate(0); }
+    }
+    .opening-copy p { animation:openingParagraph 1s .55s both; }
+    @keyframes openingParagraph {
+      from { opacity:0; filter:blur(8px); transform:translate3d(0,18px,0); }
+      to { opacity:1; filter:blur(0); transform:translate3d(0,0,0); }
+    }
+    .scroll-cue::after { transform-origin:top; animation:cuePulse 1.6s ease-in-out infinite; }
+    @keyframes cuePulse {
+      0%,100% { transform:scaleY(.55); opacity:.45; }
+      50% { transform:scaleY(1); opacity:1; }
+    }
+    .opening-photo img,.story-photo img { backface-visibility:hidden; }
+    .story-photo::before {
+      position:absolute; z-index:2; inset:-15%; content:""; pointer-events:none;
+      opacity:var(--light-sweep,0);
+      background:linear-gradient(112deg,transparent 28%,rgba(255,245,238,.16) 48%,transparent 68%);
+      transform:translate3d(var(--light-position,-35%),0,0) skewX(-12deg);
+      mix-blend-mode:screen; will-change:transform,opacity;
+    }
+    .story-copy h2 { perspective:900px; }
+    .story-line-inner {
+      transform-origin:50% 100%; backface-visibility:hidden;
+      filter:blur(0); will-change:transform,filter,opacity;
+    }
+    .story-copy p { transition:letter-spacing .35s ease; }
+    .end-note { position:relative; overflow:hidden; isolation:isolate; }
+    .end-note::before {
+      position:absolute; z-index:-1; inset:0; content:"";
+      background:radial-gradient(ellipse at 50% 120%,rgba(231,181,170,.22),transparent 65%);
+      transform:scale(.8); opacity:0;
+      transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease;
+    }
+    .end-note.is-visible::before { transform:scale(1.2); opacity:1; }
+    .end-note span {
+      display:inline-block; opacity:0; transform:translate3d(0,18px,0); filter:blur(6px);
+      transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease;
+    }
+    .end-note.is-visible span { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
+    @media(max-width:700px) {
+      .story-photo::before { display:none; }
+      .opening-title-line > span { animation-duration:.9s; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .opening-title-line > span,.opening-copy p,.scroll-cue::after { animation:none!important; }
+      .opening-title-line { overflow:visible; }
+      .end-note::before,.end-note span { transition:none!important; opacity:1; transform:none; filter:none; }
+    }
+
   </style>
 </head>
 <body>
@@ -363,7 +423,7 @@
         </div>
         <div class="opening-shade"></div>
         <div class="opening-copy" id="openingCopy">
-          <h1>Hi, my bebe<br><em>Carmela!</em></h1>
+          <h1><span class="opening-title-line"><span>Hi, my bebe</span></span><span class="opening-title-line"><span><em>Carmela!</em></span></span></h1>
           <p>Almost four months since we first talked.<br>Two months of calling you my girlfriend.</p>
         </div>
         <div class="scroll-cue">Scroll a little</div>
@@ -385,7 +445,7 @@
     </section>
   </main>
 
-  <footer class="end-note">Made for you, bebe. ♡</footer>
+  <footer class="end-note"><span>Made for you, bebe. ♡</span></footer>
 
   <script>
     (() => {
@@ -627,10 +687,15 @@
               "polygon(0 0," + (imageReveal * 100) + "% 0," + diagonal + "% 100%,0 100%)";
           }
 
-          const imageScale = 1.14 - imageReveal * .085;
-          const drift = (1 - imageReveal) * 1.4;
+          const imageScale = 1.18 - imageReveal * .105;
+          const driftY = (1 - imageReveal) * (index % 2 === 0 ? 2.2 : -2.2) + (local - .5) * -1.1;
+          const driftX = (1 - imageReveal) * (index % 2 === 0 ? -1.4 : 1.4);
+          const tilt = (1 - imageReveal) * (index % 2 === 0 ? -.45 : .45);
           item.image.style.transform =
-            "scale(" + imageScale + ") translate3d(0," + drift + "%,0)";
+            "translate3d(" + driftX + "%," + driftY + "%,0) scale(" + imageScale + ") rotate(" + tilt + "deg)";
+          const lightSweep = smooth((local - .04) / .38) * (1 - smooth((local - .55) / .28));
+          item.photo.style.setProperty("--light-sweep", String(lightSweep));
+          item.photo.style.setProperty("--light-position", (local * 170 - 35) + "%");
 
           // Give the viewer time to read. Text enters after the image settles,
           // stays still through most of the scene, and leaves only near the end.
@@ -650,15 +715,20 @@
               ? 1
               : smooth((local - .27 - lineIndex * .055) / .16);
             const lineExit = leave * 22;
+            const lineOffset = (1 - lineProgress) * 108 - lineExit;
             line.style.transform = index % 2 === 0
-              ? "translate3d(0," + ((1 - lineProgress) * 108 - lineExit) + "%,0)"
-              : "translate3d(" + ((1 - lineProgress) * 108 - lineExit) + "%,0,0)";
+              ? "translate3d(0," + lineOffset + "%,0) rotateX(" + ((1 - lineProgress) * 8) + "deg)"
+              : "translate3d(" + lineOffset + "%,0,0) rotateY(" + ((1 - lineProgress) * -8) + "deg)";
+            line.style.filter = "blur(" + ((1 - lineProgress) * 7) + "px)";
+            line.style.opacity = String(.72 + lineProgress * .28);
           });
 
           const paragraphEnter = index === 0 ? 1 : smooth((local - .39) / .16);
           item.paragraph.style.opacity = String(opacity * paragraphEnter);
+          item.paragraph.style.filter = "blur(" + ((1 - paragraphEnter) * 6) + "px)";
+          item.paragraph.style.letterSpacing = ((1 - paragraphEnter) * .025) + "em";
           item.paragraph.style.transform =
-            "translateY(" + ((1 - paragraphEnter) * 14 - leave * 12) + "px)";
+            "translate3d(0," + ((1 - paragraphEnter) * 20 - leave * 12) + "px,0)";
         });
       };
 
@@ -675,6 +745,19 @@
         const verticalDistance = Math.max(window.innerHeight * 1.5, horizontalDistance * 1.18);
         wordRun.style.height = (window.innerHeight + verticalDistance) + "px";
       };
+
+      const footer = document.querySelector(".end-note");
+      if ("IntersectionObserver" in window && footer) {
+        const footerObserver = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.isIntersecting)) {
+            footer.classList.add("is-visible");
+            footerObserver.disconnect();
+          }
+        }, { threshold: .35 });
+        footerObserver.observe(footer);
+      } else if (footer) {
+        footer.classList.add("is-visible");
+      }
 
       measureWordRun();
       ensureLoaded(0);
