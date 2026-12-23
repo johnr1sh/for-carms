@@ -194,22 +194,33 @@
     .floating-hearts span:nth-child(4) { left:63%; font-size:3rem; }
     .floating-hearts span:nth-child(5) { left:79%; }
     .floating-hearts span:nth-child(6) { left:92%; font-size:2.2rem; }
-    .word-token { display:inline-block; will-change:transform,opacity,filter; }
+    .word-token {
+      display:inline-block;
+      text-rendering:geometricPrecision;
+      -webkit-font-smoothing:antialiased;
+      will-change:opacity;
+    }
     .word-track {
-      position: absolute;
-      top: 50%;
-      left: 0;
-      width: max-content;
-      transform: translate3d(100vw, -50%, 0);
-      will-change: transform;
+      position:absolute;
+      top:0;
+      left:0;
+      display:flex;
+      align-items:center;
+      width:max-content;
+      height:100%;
+      transform:translate3d(100vw,0,0);
+      will-change:transform;
+      backface-visibility:hidden;
     }
     .word-line {
       margin: 0;
       padding: 0 10vw 0 0;
       color: #351b2a;
       font: 400 clamp(4.25rem, 10.2vw, 10rem)/.92 var(--serif);
-      letter-spacing: -.075em;
+      letter-spacing: -.045em;
       white-space: nowrap;
+      text-rendering:geometricPrecision;
+      -webkit-font-smoothing:antialiased;
     }
     .word-line em {
       color: #fff8f0;
@@ -233,19 +244,21 @@
       background: #21151e;
     }
     .story-slide {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
+      position:absolute;
+      z-index:auto;
+      inset:0;
+      overflow:visible;
+      pointer-events:none;
     }
     .story-photo {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      clip-path: inset(100% 0 0 0);
-      background: #21151e;
-      will-change: clip-path;
+      position:absolute;
+      z-index:1;
+      inset:0;
+      overflow:hidden;
+      clip-path:inset(100% 0 0 0);
+      background:#21151e;
+      will-change:clip-path;
+      backface-visibility:hidden;
     }
     .story-slide:first-child .story-photo { clip-path: none; }
     .story-photo img {
@@ -261,38 +274,47 @@
         linear-gradient(90deg, rgba(15, 7, 14, .14), rgba(15, 7, 14, .05));
     }
     .story-copy {
-      position: absolute;
-      z-index: 20;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 28px;
-      opacity: 0;
-      text-align: center;
-      visibility: hidden;
-      transform: translate3d(0, 70px, -80px) rotateX(7deg) scale(.97);
-      transform-origin: center;
-      will-change: transform, opacity;
+      position:absolute;
+      z-index:100;
+      inset:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:clamp(24px,6vw,72px);
+      background:radial-gradient(ellipse 68% 50% at 50% 50%,rgba(16,7,14,.28),transparent 74%);
+      opacity:0;
+      text-align:center;
+      visibility:hidden;
+      transform:translate3d(0,44px,0);
+      backface-visibility:hidden;
+      will-change:transform,opacity;
     }
     .story-copy h2 {
-      max-width: 13ch;
-      margin: 0;
-      font: 400 clamp(3.25rem, 8.2vw, 7.3rem)/.96 var(--serif);
-      letter-spacing: -.06em;
-      text-wrap: balance;
-      text-shadow: 0 4px 34px rgba(0, 0, 0, .34);
+      width:min(100%,18ch);
+      max-width:18ch;
+      margin:0;
+      font:400 clamp(3.2rem,7.2vw,6.6rem)/1.02 var(--serif);
+      letter-spacing:-.035em;
+      text-wrap:balance;
+      overflow:visible;
+      text-shadow:0 3px 30px rgba(0,0,0,.48),0 1px 2px rgba(0,0,0,.55);
+      text-rendering:geometricPrecision;
+      -webkit-font-smoothing:antialiased;
     }
     .story-line {
-      display: block;
-      overflow: hidden;
-      padding: .035em .06em .09em;
+      display:block;
+      overflow:hidden;
+      padding:.055em .08em .14em;
+      max-width:100%;
     }
     .story-line-inner {
-      display: block;
-      transform: translate3d(0, 110%, 0);
-      will-change: transform;
+      display:block;
+      width:100%;
+      transform:translate3d(0,110%,0);
+      transform-origin:50% 100%;
+      backface-visibility:hidden;
+      will-change:transform,opacity;
     }
     .story-copy p {
       max-width: 570px;
@@ -320,8 +342,13 @@
       .opening-copy h1 { font-size: clamp(3.35rem, 14vw, 5.8rem); }
       .opening-copy p { max-width: 340px; }
       .scroll-cue { bottom: 17px; }
-      .story-copy { padding: 22px; }
-      .story-copy h2 { font-size: clamp(2.9rem, 12vw, 5rem); }
+      .story-copy { padding:22px 24px; }
+      .story-copy h2 {
+        width:min(100%,16ch);
+        max-width:16ch;
+        font-size:clamp(2.75rem,10.7vw,4.7rem);
+        line-height:1.02;
+      }
       .story-copy p { max-width: 340px; }
     }
 
@@ -343,17 +370,21 @@
         overflow: hidden;
       }
       .word-track {
-        position: relative;
-        top: auto;
-        left: auto;
-        width: auto;
-        padding: 0 22px;
-        transform: none !important;
+        position:relative;
+        top:auto;
+        left:auto;
+        display:flex;
+        align-items:center;
+        width:auto;
+        height:auto;
+        padding:0 22px;
+        transform:none!important;
       }
       .word-line {
-        padding: 0;
-        white-space: normal;
-        text-align: center;
+        padding:0;
+        white-space:normal;
+        text-align:center;
+        line-height:1.02;
       }
       .opening-stage {
         position: relative;
@@ -404,10 +435,12 @@
       transform:translate3d(var(--light-position,-35%),0,0) skewX(-12deg);
       mix-blend-mode:screen; will-change:transform,opacity;
     }
-    .story-copy h2 { perspective:900px; }
+    .story-copy h2 { perspective:none; }
     .story-line-inner {
-      transform-origin:50% 100%; backface-visibility:hidden;
-      filter:blur(0); will-change:transform,filter,opacity;
+      transform-origin:50% 100%;
+      backface-visibility:hidden;
+      filter:none!important;
+      will-change:transform,opacity;
     }
     .story-copy p { transition:letter-spacing .35s ease; }
     .end-note { position:relative; overflow:hidden; isolation:isolate; }
@@ -751,9 +784,9 @@
         item.image.dataset.loaded = "true";
       };
 
-      slides.forEach((item, index) => {
-        item.slide.style.zIndex = String(index + 1);
-        item.copy.style.zIndex = String(30 + index);
+      slides.forEach((item,index) => {
+        item.photo.style.zIndex = String(index + 1);
+        item.copy.style.zIndex = String(100 + index);
       });
 
       const sectionProgress = (section, pin) => {
@@ -806,8 +839,8 @@
         openingCopy.style.visibility = heroExit > .99 ? "hidden" : "visible";
 
         const wordProgress = sectionProgress(wordRun, wordStage);
-        const wordOffset = window.innerWidth - (window.innerWidth + wordLine.scrollWidth) * wordProgress;
-        wordTrack.style.transform = "translate3d(" + wordOffset + "px,-50%,0)";
+        const wordOffset = Math.round(window.innerWidth - (window.innerWidth + wordLine.scrollWidth) * wordProgress);
+        wordTrack.style.transform = "translate3d(" + wordOffset + "px,0,0)";
 
         const progress = sectionProgress(storyRun, storyStage);
         const position = progress * slides.length;
@@ -872,26 +905,22 @@
 
           item.copy.style.opacity = String(opacity);
           item.copy.style.visibility = opacity > .01 ? "visible" : "hidden";
-          item.copy.style.transform =
-            "translate3d(0," + y + "px,0) rotateX(" + ((1 - enter) * 6 - leave * 4) + "deg)";
+          item.copy.style.transform = "translate3d(0," + y + "px,0)";
 
           item.lines.forEach((line, lineIndex) => {
             const lineProgress = index === 0
               ? 1
               : smooth((local - .27 - lineIndex * .055) / .16);
-            const lineExit = leave * 22;
-            const lineOffset = (1 - lineProgress) * 108 - lineExit;
-            line.style.transform = index % 2 === 0
-              ? "translate3d(0," + lineOffset + "%,0) rotateX(" + ((1 - lineProgress) * 8) + "deg)"
-              : "translate3d(" + lineOffset + "%,0,0) rotateY(" + ((1 - lineProgress) * -8) + "deg)";
-            line.style.filter = "blur(" + ((1 - lineProgress) * 7) + "px)";
-            line.style.opacity = String(.72 + lineProgress * .28);
+            const lineOffset = (1 - lineProgress) * 112;
+            line.style.transform = "translate3d(0," + lineOffset + "%,0)";
+            line.style.filter = "none";
+            line.style.opacity = String(.82 + lineProgress * .18);
           });
 
           const paragraphEnter = index === 0 ? 1 : smooth((local - .39) / .16);
           item.paragraph.style.opacity = String(opacity * paragraphEnter);
-          item.paragraph.style.filter = "blur(" + ((1 - paragraphEnter) * 6) + "px)";
-          item.paragraph.style.letterSpacing = ((1 - paragraphEnter) * .025) + "em";
+          item.paragraph.style.filter = "none";
+          item.paragraph.style.letterSpacing = "normal";
           item.paragraph.style.transform =
             "translate3d(0," + ((1 - paragraphEnter) * 20 - leave * 12) + "px,0)";
         });
@@ -938,10 +967,10 @@
               scrollTrigger: { trigger: document.documentElement, start: "top top", end: "max", scrub: true }
             });
             gsap.fromTo(".word-token",
-              { y: 28, opacity: .28, filter: "blur(6px)" },
+              { opacity:.72 },
               {
-                y: 0, opacity: 1, filter: "blur(0px)", stagger: .045, ease: "none",
-                scrollTrigger: { trigger: wordRun, start: "top 85%", end: "bottom 15%", scrub: .5 }
+                opacity:1, stagger:.04, ease:"none",
+                scrollTrigger:{ trigger:wordRun, start:"top 85%", end:"bottom 15%", scrub:.35 }
               });
             gsap.utils.toArray(".floating-hearts span").forEach((heart, index) => {
               gsap.fromTo(heart,
